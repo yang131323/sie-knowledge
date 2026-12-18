@@ -1,0 +1,60 @@
+/* Mock 成绩记录（canonical source）
+ * 字段：n / date / finished / answered / correct / wrong / pct / seconds / sections[]
+ * sections: { name 英文原名, cn 中文, sec 板块号, correct, total }
+ * 说明：sections 由平台原样给出，含不计分预试题，故 total 合计 85；
+ *       与头部（75 计分题）口径不同——板块多出来的是「答对的预试题」，保留原值不做换算。
+ *       answered = 作答的计分题数，recorded = 已录入台账的错题数。
+ */
+const SIE_MOCKS = [
+  {
+    n: 1, date: '2026-12-08', finished: false,
+    total: 75, answered: 23, correct: 13, recorded: 8, unattempted: 52,
+    pct: 18, seconds: 488,
+    note: '只作答 23 题即提交（8 分 08 秒）。这 23 题里含不计分的预试题（Q23 已确认），所以 23 − 13 不能当作错题数。以实际收到的 8 道错题为准。',
+    sections: [
+      { name: 'Knowledge of Capital Markets', cn: '资本市场知识', sec: 1, correct: 2, total: 19 },
+      { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 7, total: 37 },
+      { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 3, total: 21 },
+      { name: 'Overview of the Regulatory Framework', cn: '监管框架概述', sec: 4, correct: 3, total: 8 }
+    ]
+  },
+  {
+    n: 2, date: '2026-12-09', finished: false,
+    total: 75, correct: 27, wrong: 48, recorded: 28,
+    pct: 36, seconds: 6303,
+    note: '用时 105:03，正好用满考场时长，因超时未做完——48 道「错误」里混着未作答（平台按错计），实际作答数无法从截图反推。距 70% 及格线（约 53 题）还差 26 题。板块合计 32 对 / 85 比头部 27 多 5，差额是答对的预试题。',
+    sections: [
+      { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 16, total: 34 },
+      { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 7, total: 21 },
+      { name: 'Knowledge of Capital Markets', cn: '资本市场知识', sec: 1, correct: 5, total: 17 },
+      { name: 'Overview of the Regulatory Framework', cn: '监管框架概述', sec: 4, correct: 4, total: 13 }
+    ]
+  },
+  {
+    n: 3, date: '2026-12-12', finished: true,
+    total: 75, answered: 75, correct: 54, wrong: 21, recorded: 21, unattempted: 0,
+    pct: 72, seconds: 6170,
+    note: '首次通过（72%，及格线 70%）。75 道计分题全部作答：54 对 21 错。用时 102:50，比 Mock 2 的 105:03 快 2 分钟，已是满负荷节奏（82 秒/题）。板块合计 60 对 / 85，比头部 54 多 6，差额是答对的预试题。',
+    sections: [
+      { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 29, total: 39 },
+      { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 14, total: 24 },
+      { name: 'Knowledge of Capital Markets', cn: '资本市场知识', sec: 1, correct: 8, total: 11 },
+      { name: 'Overview of the Regulatory Framework', cn: '监管框架概述', sec: 4, correct: 9, total: 11 }
+    ]
+  },
+  {
+    n: 4, date: '2026-12-16', finished: true,
+    total: 75, answered: 75, correct: 66, wrong: 9, recorded: 0,
+    pct: 88, seconds: 5954,
+    note: '全部做完，88% 通过（及格线 70%）。用时 99:14，平均 79 秒/题。板块合计 71 对 / 85 比头部 66 多 5，差额为答对的预试题。',
+    sections: [
+      { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 33, total: 41 },
+      { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 19, total: 22 },
+      { name: 'Knowledge of Capital Markets', cn: '资本市场知识', sec: 1, correct: 10, total: 12 },
+      { name: 'Overview of the Regulatory Framework', cn: '监管框架概述', sec: 4, correct: 9, total: 10 }
+    ]
+  }
+];
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { SIE_MOCKS };
+if (typeof window !== 'undefined') window.SIE_MOCKS = SIE_MOCKS;

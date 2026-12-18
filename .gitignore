@@ -1,0 +1,14 @@
+# 教材与原始资料：受版权保护，且体积大，不随仓库发布
+books/
+mocks/
+*.pdf
+SIE考试全流程集合指南（集团通用版）.md
+
+# 系统 / 编辑器 / 日志
+.DS_Store
+*.log
+*.swp
+node_modules/
+
+# 临时产物
+dist/
