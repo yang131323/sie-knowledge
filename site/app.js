@@ -425,6 +425,7 @@
   /* ---------- 术语标注与分节渲染 ---------- */
   function markTerms(text, gl, used, bag) {
     if (!gl || !gl.length) return esc(text);
+    if (!used) used = {};
     var order = gl.slice().sort(function (a, b) { return b.cn.length - a.cn.length; });
     var out = '', i = 0;
     while (i < text.length) {
@@ -456,7 +457,7 @@
   function lstBlock(title, items, gl, used, cls, bag) {
     if (!items || !items.length) return '';
     var h = '<div class="block"><div class="block-h">' + title + '</div><ul class="lst ' + (cls || '') + '">';
-    items.forEach(function (c) { h += '<li>' + markTerms(c, gl, used, bag) + '</li>'; });
+    items.forEach(function (c) { h += '<li>' + markTerms(c, gl, null, bag) + '</li>'; });
     return h + '</ul></div>';
   }
 
@@ -466,7 +467,7 @@
     function flush() {
       if (!buf.length) return;
       h += '<ul class="lst what">';
-      buf.forEach(function (c) { h += '<li>' + markTerms(c, gl, used, bag) + '</li>'; });
+      buf.forEach(function (c) { h += '<li>' + markTerms(c, gl, null, bag) + '</li>'; });
       h += '</ul>';
       buf = [];
     }
@@ -474,8 +475,8 @@
       if (typeof it === 'string') { buf.push(it); return; }
       flush();
       groups.push(it);
-      h += '<div class="sub"><div class="sub-h">' + markTerms(it.h, gl, used, bag) + '</div><ul class="lst what">';
-      (it.items || []).forEach(function (c) { h += '<li>' + markTerms(c, gl, used, bag) + '</li>'; });
+      h += '<div class="sub"><div class="sub-h">' + markTerms(it.h, gl, null, bag) + '</div><ul class="lst what">';
+      (it.items || []).forEach(function (c) { h += '<li>' + markTerms(c, gl, null, bag) + '</li>'; });
       h += '</ul></div>';
     });
     flush();
