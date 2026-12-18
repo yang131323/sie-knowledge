@@ -87,3 +87,18 @@ Q27 ……
 
 - 章节图谱：**v2**，已按原书目录校准（Ch1–4 无考点，考点集中在 Ch5–16，共 138 个编号）
 - 已录入 mock：0 次
+
+## 部署（GitHub Pages / 任意静态托管）
+
+站点是纯静态页面，无构建、无后端，仓库本身即可承载。
+
+- 入口文件是 `site/index.html`，它用 `../data/*.js` 相对路径加载数据，所以 **`site/` 与 `data/` 必须保持同级**。
+- 部署后访问地址为 `https://<用户名>.github.io/<仓库名>/site/`（`/site/` 不可省）。
+- `books/`（教材 PDF 与抽取文本）、`mocks/`、`*.pdf` 已在 `.gitignore` 中排除：受版权保护且体积大。
+- GitHub Pages 设置：仓库 → Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目录 `/ (root)`。
+- 私有仓库发布 Pages 需 GitHub Pro/Team；不想付费可换 Cloudflare Pages / Netlify（私有仓库免费），配置同为「无构建命令、根目录 `/`」。
+
+### 进度迁移
+
+复习进度、错题「已解决」、每日学习量都存在浏览器 `localStorage`，**按域名隔离**。
+总览页底部「数据迁移」提供「导出进度 / 导入进度」，导出的 `sie-progress-YYYY-MM-DD.json` 可在新地址导入后继续。
