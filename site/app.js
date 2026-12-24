@@ -1051,12 +1051,13 @@
     });
   });
 
-  function navBtns() {
+  function navBtns(graph) {
     return '<div class="nx-bar">' +
       '<button class="btn sm" data-nav="back" title="返回上一页">← 后退</button>' +
       '<button class="btn sm" data-nav="forward" title="前进到下一页">前进 →</button>' +
-      '<button class="btn sm" data-nav="reset" title="重新排布图形">重置视图</button>' +
-      '<span class="nx-hint">点节点跳转 · 拖动平移 · 滚轮缩放</span></div>';
+      (graph ? '<button class="btn sm" data-nav="reset" title="重新排布图形">重置视图</button>' +
+        '<span class="nx-hint">点节点跳转 · 拖动平移 · 滚轮缩放</span>' : '') +
+      '</div>';
   }
 
   function viewNexus() {
@@ -1064,7 +1065,7 @@
       '<h1 class="page-title">机构 · 法规 · 产品 · 角色 关系图</h1>' +
       '<div class="page-sub">' + AGENCIES.length + ' 个监管主体 · ' + LAWS.length + ' 部法规 · ' +
       PRODUCTS.length + ' 类产品 · ' + ROLES.length + ' 个参与角色。点任意节点进入对应条目。</div></div>';
-    html += navBtns();
+    html += navBtns(true);
     html += '<div class="nx-wrap"><canvas id="nx-canvas"></canvas><div id="nx-tip" class="nx-tip"></div></div>';
     html += '<div class="nx-legend">' +
       '<span><i style="background:#2C6353"></i>监管机构</span>' +
@@ -1097,12 +1098,12 @@
       '<th style="width:18%">不管什么</th><th style="width:14%">依据法规</th></tr></thead><tbody>';
     AGENCIES.forEach(function (a) {
       html += '<tr id="ag-' + a.id + '"' + (sel === a.id ? ' class="ref-on"' : '') + '>' +
-        '<td><b>' + esc(a.cn) + '</b><div class="ref-sub">' + esc(a.abbr || '') +
+        '<td data-label="机构"><b>' + esc(a.cn) + '</b><div class="ref-sub">' + esc(a.abbr || '') +
         (a.abbr ? ' · ' : '') + esc(a.en) + '</div><div class="ref-kind">' + esc(a.kind) + '</div></td>' +
-        '<td>' + esc(a.duty) + '</td>' +
-        '<td>' + esc(a.powers) + '</td>' +
-        '<td>' + esc(a.limits) + '</td>' +
-        '<td>' + linkChips(a.laws) + '</td></tr>';
+        '<td data-label="职责">' + esc(a.duty) + '</td>' +
+        '<td data-label="能做什么">' + esc(a.powers) + '</td>' +
+        '<td data-label="不管什么">' + esc(a.limits) + '</td>' +
+        '<td data-label="依据法规">' + linkChips(a.laws) + '</td></tr>';
     });
     html += '</tbody></table></div>';
     return html;
@@ -1119,12 +1120,12 @@
     LAWS.forEach(function (l) {
       var ag = REF_IDX[l.agency];
       html += '<tr id="law-' + l.id + '"' + (sel === l.id ? ' class="ref-on"' : '') + '>' +
-        '<td><b>' + esc(l.cn) + '</b><div class="ref-sub">' + esc(l.en) +
+        '<td data-label="法规"><b>' + esc(l.cn) + '</b><div class="ref-sub">' + esc(l.en) +
         (l.year ? ' · ' + l.year : '') + '</div></td>' +
-        '<td>' + esc(l.goal) + '</td>' +
-        '<td>' + esc(l.content) + '</td>' +
-        '<td>' + (ag ? '<a class="chip" href="#/agencies?a=' + encodeURIComponent(l.agency) + '">' + esc(ag.o.cn) + '</a>' : '—') + '</td>' +
-        '<td>' + linkChips(l.products) + '</td></tr>';
+        '<td data-label="管什么">' + esc(l.goal) + '</td>' +
+        '<td data-label="核心要求">' + esc(l.content) + '</td>' +
+        '<td data-label="执行机构">' + (ag ? '<a class="chip" href="#/agencies?a=' + encodeURIComponent(l.agency) + '">' + esc(ag.o.cn) + '</a>' : '—') + '</td>' +
+        '<td data-label="适用产品">' + linkChips(l.products) + '</td></tr>';
     });
     html += '</tbody></table></div>';
     return html;
@@ -1187,6 +1188,16 @@
       window.SIE_GRAPH.stop();
     }
     if (p0 !== 'review' || r.parts[1] !== 'play') window.scrollTo(0, 0);
+
+    /* 窄屏：把当前所在的导航胶囊滚到可见位置 */
+    if (window.innerWidth <= 760) {
+      ['.nav a.on', '.ch-item.on'].forEach(function (sel) {
+        var el = document.querySelector(sel);
+        var box = el && el.parentElement;
+        if (!el || !box || box.scrollWidth <= box.clientWidth) return;
+        box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+      });
+    }
   }
 
   /* ---------------- events ---------------- */

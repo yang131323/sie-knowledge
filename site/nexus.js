@@ -93,8 +93,10 @@
     S.alpha *= 0.9915;
   }
 
+  function isNarrow() { return S.cv && S.cv.clientWidth < 560; }
   function labelVisible(n) {
     if (n.kind === 'law') return n === S.hover;
+    if (isNarrow() && n !== S.hover && n.kind !== 'ag') return false;
     return true;
   }
 
