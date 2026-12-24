@@ -38,6 +38,91 @@
   var LS_D = 'sie.daily.v1';
   var daily = load(LS_D, {});
 
+  /* ---------------- 数据兼容 ----------------
+     新版只认自己认识的字段。旧版 / 损坏的数据直接删除并重新开始，
+     避免读到脏数据后页面空白或进度错乱。 */
+  function validProgress(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+    for (var k in o) {
+      if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var v = o[k];
+      if (!v || typeof v !== 'object') return false;
+      if (typeof v.lvl !== 'number' || typeof v.due !== 'number') return false;
+    }
+    return true;
+  }
+  function validCleared(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+    for (var k in o) if (o[k] !== true && o[k] !== false) return false;
+    return true;
+  }
+  function validDaily(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+    for (var k in o) {
+      var v = o[k];
+      if (!v || typeof v !== 'object' || typeof v.n !== 'number') return false;
+    }
+    return true;
+  }
+  if (!validProgress(progress)) { try { localStorage.removeItem(LS_P); } catch (e) {} progress = {}; }
+  if (!validCleared(cleared)) { try { localStorage.removeItem(LS_C); } catch (e) {} cleared = {}; }
+  if (!validDaily(daily)) { try { localStorage.removeItem(LS_D); } catch (e) {} daily = {}; }
+
+  /* ---------------- 学习轮次 ----------------
+     一轮 = 全部考点各过一遍。过完一轮才重新排序，
+     所以「一天看不完」不再是问题，进度会累积。 */
+  var LS_R = 'sie.round.v1';
+  var round = load(LS_R, null);
+
+  function allIds() {
+    var out = [];
+    chapters.forEach(function (ch) { ch.points.forEach(function (p) { out.push(p.id); }); });
+    return out;
+  }
+  function roundOK(r) {
+    if (!r || typeof r !== 'object' || !Array.isArray(r.ids) || !r.done) return false;
+    var ids = allIds();
+    if (r.ids.length !== ids.length) return false;
+    for (var i = 0; i < r.ids.length; i++) if (!pointIndex[r.ids[i]]) return false;
+    return true;
+  }
+  if (!roundOK(round)) { try { localStorage.removeItem(LS_R); } catch (e) {} round = null; }
+  if (!round) newRound();
+
+  function rScore(p, ch) {
+    var e = errCount(p.id), st = progress[p.id];
+    var star = starsFor(p.id);
+    var risk = star ? (6 - star) * 2 : 0;        /* 星级低 = 问题大，排前面 */
+    var never = st ? 0 : 14;                     /* 从没学过的最优先 */
+    var lapse = st ? Math.min(4, (st.lapses || 0) * 3) : 0;
+    var due = isDue(p.id) ? 4 : 0;
+    var sec = (ch.sec <= 2) ? 2 : 0;
+    return never + e * 10 + risk + lapse + due + sec - mastery(p.id);
+  }
+  function newRound() {
+    var list = [];
+    chapters.forEach(function (ch) {
+      ch.points.forEach(function (p) { list.push({ id: p.id, v: rScore(p, ch) }); });
+    });
+    list.sort(function (a, b) { return b.v - a.v; });
+    round = { createdAt: Date.now(), ids: list.map(function (x) { return x.id; }), done: {} };
+    save(LS_R, round);
+    return round;
+  }
+  function ensureRound(force) {
+    if (force || !round) newRound();
+    return round;
+  }
+  function roundTodo() {
+    if (!round) return allIds();
+    return round.ids.filter(function (id) { return !round.done[id]; });
+  }
+  function roundDone(id) {
+    if (!round) return;
+    round.done[id] = 1;
+    save(LS_R, round);
+  }
+
   var DAY = 86400000;
   function dkey(t) {
     var d = new Date(t);
@@ -268,7 +353,8 @@
     var total = totalPoints();
     var mastered = 0, learning = 0;
     chapters.forEach(function (ch) { ch.points.forEach(function (p) { var lv = mastery(p.id); if (lv >= 4) mastered++; else if (lv > 0) learning++; }); });
-    var due = dueList();
+    var todoIds = roundTodo();
+    var due = todoIds.slice(0, 6).map(itemFor);
     var cs = causeStats();
     var causeTotal = MISTAKES.length || 1;
 
@@ -281,7 +367,7 @@
     html += '<div class="stats">';
     html += stat('考点总数', total, '12 章', '');
     html += stat('错题', MISTAKES.length, '累计录入', MISTAKES.length ? 'hot' : '');
-    html += stat('待复习', due.length, '今日到期 + 未学', due.length ? 'hot' : '');
+    html += stat('本轮剩余', roundTodo().length, '共 ' + round.ids.length + ' 张', roundTodo().length ? 'hot' : 'ok');
     html += stat('已掌握', mastered, '掌握 ' + Math.round(mastered / total * 100) + '%', 'ok');
     html += stat('今日已复习', todayCount(), streakDays() ? '连续 ' + streakDays() + ' 天' : '今天还没开始', todayCount() ? 'ok' : '');
     html += '</div>';
@@ -347,7 +433,7 @@
     /* 推荐队列 */
     html += '<div class="section-title">下一步 · 优先复习</div><div class="tile">';
     if (!due.length) {
-      html += '<div class="q-row"><div class="q-body"><div class="q-title">今天的队列已清空</div><div class="q-meta">可以去错题本回看，或等下一轮到期</div></div></div>';
+      html += '<div class="q-row"><div class="q-body"><div class="q-title">这一轮已经过完</div><div class="q-meta">去强化队列点「再来一轮」，会按这次的结果重排</div></div></div>';
     } else {
       due.slice(0, 6).forEach(function (x, i) {
         html += '<a class="q-row" href="#/p/' + x.p.id + '">' +
@@ -358,7 +444,7 @@
       });
     }
     html += '</div>';
-    html += '<div style="margin-top:12px"><a class="btn primary" href="#/review">开始强化 · ' + due.length + ' 张卡</a></div>';
+    html += '<div style="margin-top:12px"><a class="btn primary" href="#/review">继续本轮 · 剩 ' + todoIds.length + ' 张</a></div>';
 
     /* 错因 */
     html += '<div class="section-title">错因分布</div><div class="tile" style="padding:18px 22px">';
@@ -609,13 +695,18 @@
     if (p.en) html += '<div class="pt-en">' + esc(p.en) + (p.aka && p.aka.length ? ' · ' + esc(p.aka.slice(0, 3).join(' / ')) : '') + '</div>';
     html += pointBody(p, ch);
     html += relatedBlock(p.id);
-    html += '<div class="acts">';
+    html += '<div class="acts nav-acts">';
+    html += prev
+      ? '<a class="btn navside prev" href="#/p/' + prev.id + '">← ' + esc(prev.t) + '</a>'
+      : '<span class="navside prev nav-off"></span>';
+    html += '<div class="grades">';
     html += '<button class="btn g0" data-grade="0" data-id="' + p.id + '">忘了<span class="rev-key">1</span></button>';
     html += '<button class="btn g1" data-grade="1" data-id="' + p.id + '">模糊<span class="rev-key">2</span></button>';
     html += '<button class="btn g2" data-grade="2" data-id="' + p.id + '">记住了<span class="rev-key">3</span></button>';
-    html += '<span style="flex:1"></span>';
-    if (prev) html += '<a class="btn" href="#/p/' + prev.id + '">← ' + esc(prev.t) + '</a>';
-    if (next) html += '<a class="btn" href="#/p/' + next.id + '">' + esc(next.t) + ' →</a>';
+    html += '</div>';
+    html += next
+      ? '<a class="btn navside next" href="#/p/' + next.id + '">' + esc(next.t) + ' →</a>'
+      : '<span class="navside next nav-off"></span>';
     html += '</div></div></div>';
 
     html += '<div class="side">';
@@ -709,29 +800,32 @@
   var session = null;
 
   function viewReview() {
-    var due = dueList();
+    ensureRound(false);
+    var todoN = roundTodo().length, totalN = round.ids.length, doneN = totalN - todoN;
     var weak = [];
     chapters.forEach(function (ch) { ch.points.forEach(function (p) { if (errCount(p.id) > 0) weak.push({ p: p, ch: ch, errs: errCount(p.id) }); }); });
     weak.sort(function (a, b) { return b.errs - a.errs; });
 
     var html = '<div class="page-head"><div class="crumb"><a href="#/">总览</a> / 强化队列</div>' +
       '<h1 class="page-title">强化队列</h1>' +
-      '<div class="page-sub">先看要点，再自评。选「忘了」会重置间隔，选「记住了」按 1/3/7/16/35 天递进。</div></div>';
+      '<div class="page-sub">一轮 = 148 个考点各过一遍。过完这一轮才按结果重排，所以任何时候停下都能接着看。</div></div>';
 
     html += '<div class="stats" style="margin-bottom:18px">' +
-      stat('待复习', due.length, '今日到期 + 未学', due.length ? 'hot' : '') +
+      stat('本轮剩余', todoN, '共 ' + totalN + ' 张', todoN ? 'hot' : 'ok') +
+      stat('本轮已完成', doneN, totalN ? Math.round(doneN / totalN * 100) + '%' : '0%', '') +
       stat('有错题的考点', weak.length, '优先处理', '') +
       stat('今日已学', todayCount(), streakDays() ? '连续 ' + streakDays() + ' 天' : '今天还没开始', todayCount() ? 'ok' : '') +
-      stat('已复习', Object.keys(progress).length, '累计', 'ok') +
       '</div>';
 
     html += '<div class="tile" style="padding:30px">' + progressBlock(true) +
       '<div class="rev-done" style="padding:10px">' +
-      '<div class="big">' + (due.length || weak.length) + ' 张卡待过</div>' +
-      '<div class="sub">顺序：错题多的优先 → 高分值章节优先 → 到期早的优先</div>' +
+      '<div class="big">' + todoN + ' 张待过（本轮共 ' + totalN + '）</div>' +
+      '<div class="sub">顺序：没学过的最先 → 错过题的 → 星级低的 → 高分值章节。走完一轮才重排。</div>' +
       '<div class="rev-acts" style="margin-top:22px">' +
-      '<a class="btn primary" href="#/review/play?mode=due">开始（待复习 ' + due.length + '）</a>' +
-      (weak.length ? '<a class="btn" href="#/review/play?mode=weak">只练错过的（' + weak.length + '）</a>' : '') +
+      (todoN
+        ? '<a class="btn primary" href="#/review/play">继续（剩 ' + todoN + '）</a>'
+        : '<a class="btn primary" href="#" data-newround="1">本轮已完成 · 再来一轮</a>') +
+      '<a class="btn" href="#" data-newround="1">重新开始一轮</a>' +
       '</div></div></div>';
 
     if (weak.length) {
@@ -746,70 +840,47 @@
     return html;
   }
 
-  function buildQueue(mode) {
-    var out = [];
-    chapters.forEach(function (ch) {
-      ch.points.forEach(function (p) {
-        var e = errCount(p.id), due = isDue(p.id);
-        if (mode === 'weak' && e === 0) return;
-        if (mode === 'due' && !due) return;
-        out.push({ id: p.id, p: p, ch: ch, errs: e, due: due });
-      });
-    });
-    out.sort(function (a, b) {
-      return (b.errs * 10 + (b.due ? 4 : 0) + (b.ch.sec <= 2 ? 2 : 0) - mastery(b.id)) -
-             (a.errs * 10 + (a.due ? 4 : 0) + (a.ch.sec <= 2 ? 2 : 0) - mastery(a.id));
-    });
-    return out;
+  function itemFor(id) {
+    var o = pointIndex[id];
+    return { id: id, p: o.p, ch: o.ch, errs: errCount(id), due: isDue(id) };
   }
 
-  function ensureSession(mode) {
-    session = { queue: buildQueue(mode || 'due'), i: 0, revealed: false, mode: mode || 'due', graded: 0 };
-    return session;
-  }
-  function startSession(mode) {
-    ensureSession(mode);
-    location.hash = '#/review/play?mode=' + mode;
-  }
+  function ensureSession() { ensureRound(false); }
+  function startSession() { ensureRound(false); location.hash = '#/review/play'; }
 
   function viewPlay() {
-    if (!session || !session.queue.length) {
-      return '<div class="rev-stage"><div class="tile rev-done"><div class="big">没有待复习的卡</div>' +
-        '<div class="sub">可能是今天的队列已清空，或筛选条件下没有考点。</div>' +
-        '<div class="rev-acts"><a class="btn primary" href="#/review">回到队列</a></div></div></div>';
+    ensureRound(false);
+    var ids = roundTodo();
+    var total = round.ids.length, doneN = total - ids.length;
+
+    if (!ids.length) {
+      return '<div class="rev-stage"><div class="tile rev-done"><div class="big">这一轮 ' + total + ' 张全部过完了</div>' +
+        '<div class="sub">下一轮按这一轮的结果重排：错了的、忘了的排前面，已经稳的排后面。</div>' +
+        '<div class="rev-acts"><a class="btn primary" href="#" data-newround="1">再来一轮</a>' +
+        '<a class="btn" href="#/review">回到队列</a></div></div></div>';
     }
-    var s = session;
-    if (s.i >= s.queue.length) {
-      return '<div class="rev-stage"><div class="tile rev-done"><div class="big">这一轮过完了</div>' +
-        '<div class="sub">共 ' + s.queue.length + ' 张 · 自评「记住」' + s.graded + ' 张。间隔已按 1/3/7/16/35 天排好。</div>' +
-        '<div class="rev-acts"><a class="btn primary" href="#/review">回到队列</a><a class="btn" href="#" data-restart="1">再来一轮</a></div></div></div>';
-    }
-    var cur = s.queue[s.i];
-    var pct = Math.round(s.i / s.queue.length * 100);
-    var html = '<div class="rev-stage"><div class="rev-bar"><span>' + (s.i + 1) + ' / ' + s.queue.length + '</span>' +
+
+    var cur = itemFor(ids[0]);
+    var pct = Math.round(doneN / total * 100);
+    var html = '<div class="rev-stage"><div class="rev-bar"><span>本轮 ' + (doneN + 1) + ' / ' + total + '</span>' +
       '<div class="track"><i style="width:' + pct + '%"></i></div>' +
-      '<span>' + (s.mode === 'weak' ? '错题优先' : '到期优先') + '</span></div>';
+      '<span>剩余 ' + ids.length + '</span></div>';
 
-    html += '<div class="rev-card" data-reveal="1">';
-    html += '<div class="rc-ch">Ch' + cur.ch.n + ' · ' + cur.p.id + ' · ' + esc(cur.ch.name) + '</div>';
-    html += '<div class="rc-t">' + esc(cur.p.t) + ' ' + starHtml(cur.p.id) + '</div>';
-    if (!s.revealed) {
-      html += '<div class="rc-hint">点击卡片显示要点 · 空格</div>';
-    } else {
-      html += '<div class="rc-body">' + pointBody(cur.p, cur.ch) + relatedBlock(cur.p.id);
-      if (cur.errs) html += '<div class="note" style="margin-top:14px">这个考点累计错 ' + cur.errs + ' 次。</div>';
-      html += '</div>';
-    }
-    html += '</div>';
+    html += '<div class="rev-card">';
+    html += '<div class="rc-ch">Ch' + cur.ch.n + ' · ' + cur.p.id + ' · ' + esc(cur.ch.name) + ' ' + starHtml(cur.p.id) + '</div>';
+    html += '<div class="rc-body">' + pointBody(cur.p, cur.ch) + relatedBlock(cur.p.id);
+    if (cur.errs) html += '<div class="note" style="margin-top:14px">这个考点累计错 ' + cur.errs + ' 次。</div>';
+    html += '</div></div>';
 
-    if (s.revealed) {
-      html += '<div class="rev-acts">' +
-        '<button class="btn g0" data-grade="0" data-id="' + cur.id + '">忘了<span class="rev-key">1</span></button>' +
-        '<button class="btn g1" data-grade="1" data-id="' + cur.id + '">模糊<span class="rev-key">2</span></button>' +
-        '<button class="btn g2" data-grade="2" data-id="' + cur.id + '">记住了<span class="rev-key">3</span></button>' +
-        '</div>';
-    }
-    html += '<div style="text-align:center;margin-top:14px"><a class="note" href="#/review">结束本轮</a></div>';
+    html += '<div class="acts nav-acts">' +
+      '<a class="btn navside prev" href="#/review">← 队列</a>' +
+      '<div class="grades">' +
+      '<button class="btn g0" data-grade="0" data-id="' + cur.id + '">忘了<span class="rev-key">1</span></button>' +
+      '<button class="btn g1" data-grade="1" data-id="' + cur.id + '">模糊<span class="rev-key">2</span></button>' +
+      '<button class="btn g2" data-grade="2" data-id="' + cur.id + '">记住了<span class="rev-key">3</span></button>' +
+      '</div>' +
+      '<button class="btn navside next" data-skip="' + cur.id + '">跳过 →</button>' +
+      '</div>';
     html += '</div>';
     return html;
   }
@@ -1121,15 +1192,10 @@
       var id = t.getAttribute('data-id');
       var g = Number(t.getAttribute('data-grade'));
       var st = gradePoint(id, g);
-      if (session && session.queue[session.i] && session.queue[session.i].id === id) {
-        if (g === 2) session.graded++;
-        session.i++;
-        session.revealed = false;
-        render();
-      } else {
-        render();
-        flash('已记录：' + LV[st.lvl] + ' · 下次 ' + new Date(st.due).toLocaleDateString('zh-CN'));
-      }
+      roundDone(id);
+      render();
+      if (location.hash.indexOf('/review/play') >= 0) window.scrollTo(0, 0);
+      else flash('已记录：' + LV[st.lvl] + ' · 下次 ' + new Date(st.due).toLocaleDateString('zh-CN'));
       return;
     }
     var c = e.target.closest('[data-clear]');
@@ -1140,37 +1206,45 @@
       render();
       return;
     }
-    var rv = e.target.closest('[data-reveal]');
-    if (rv && session && !session.revealed) {
-      session.revealed = true;
+    var sk = e.target.closest('[data-skip]');
+    if (sk) {
+      e.preventDefault();
+      var sid = sk.getAttribute('data-skip');
+      if (round) {
+        round.ids = round.ids.filter(function (x) { return x !== sid; }).concat([sid]);
+        save(LS_R, round);
+      }
       render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var nr = e.target.closest('[data-newround]');
+    if (nr) {
+      e.preventDefault();
+      newRound();
+      if (location.hash.indexOf('/review/play') >= 0) render();
+      else location.hash = '#/review/play';
       return;
     }
     var rs = e.target.closest('[data-restart]');
-    if (rs) { e.preventDefault(); startSession(session.mode); render(); return; }
+    if (rs) { e.preventDefault(); newRound(); location.hash = '#/review/play'; return; }
   });
 
   document.addEventListener('keydown', function (e) {
-    if (!session) return;
     if (location.hash.indexOf('/review/play') < 0) return;
-    if (e.key === ' ' || e.key === 'Enter') {
-      if (!session.revealed) { e.preventDefault(); session.revealed = true; render(); }
-      else if (e.key === 'Enter') { e.preventDefault(); advance(2); }
-    }
-    if (['1', '2', '3'].indexOf(e.key) >= 0 && session.revealed) {
+    if (['1', '2', '3'].indexOf(e.key) >= 0) {
       e.preventDefault();
       advance(Number(e.key) - 1);
     }
   });
 
   function advance(g) {
-    var cur = session.queue[session.i];
-    if (!cur) return;
-    gradePoint(cur.id, g);
-    if (g === 2) session.graded++;
-    session.i++;
-    session.revealed = false;
+    var ids = roundTodo();
+    if (!ids.length) return;
+    gradePoint(ids[0], g);
+    roundDone(ids[0]);
     render();
+    window.scrollTo(0, 0);
   }
 
   function flash(msg) {

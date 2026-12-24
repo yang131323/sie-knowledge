@@ -421,3 +421,38 @@ h2 .stars{font-size:14px;letter-spacing:2px;margin-left:4px}
 .databox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
 .db-note{flex:1 1 320px;font-size:12.5px;color:#8C8578;line-height:1.6}
 .tile.datatool .btn.sm{cursor:pointer}
+
+/* 底部操作条：导航贴左右两端，评分居中 */
+.acts.nav-acts{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;margin-top:24px}
+.acts.nav-acts .grades{flex:1;display:flex;justify-content:center;gap:8px}
+.acts.nav-acts .grades .btn{white-space:nowrap;flex:0 0 auto}
+.acts.nav-acts .navside{flex:0 0 27%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.acts.nav-acts .navside.next{text-align:right}
+.acts.nav-acts .nav-off{visibility:hidden}
+@media (max-width:760px){
+  .acts.nav-acts{flex-wrap:wrap;row-gap:10px;gap:10px}
+  .acts.nav-acts .grades{order:-1;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .acts.nav-acts .grades .btn{justify-content:center;padding:11px 4px}
+  .acts.nav-acts .navside{flex:1 1 0;min-width:0;max-width:none;text-align:center;padding:9px 6px}
+}
+
+/* 窄屏：侧栏折叠成顶部条，导航横向滚动，章节目录变成胶囊 */
+@media (max-width:760px){
+  .rail{padding:14px 14px 12px}
+  .brand{padding:0 2px 10px;margin-bottom:10px;border-bottom:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .brand-kicker{display:none}
+  .brand-title{font-size:18px;margin:0}
+  .brand-sub{font-size:11px;margin:0}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;margin-bottom:8px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;padding:7px 11px;font-size:12.5px;white-space:nowrap;border:1px solid var(--line);border-radius:20px;gap:6px}
+  .rail-label{display:none}
+  .ch-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ch-list::-webkit-scrollbar{display:none}
+  .ch-item{flex:0 0 auto;padding:5px 10px;border:1px solid var(--line);border-radius:16px}
+  .ch-item .nm{max-width:7.2em}
+  .main{padding:18px 14px 60px}
+  .rev-stage{max-width:100%}
+  .rev-card{padding:16px 14px}
+  .card{padding:20px 16px}
+}
