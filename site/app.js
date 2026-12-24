@@ -122,6 +122,26 @@
     round.done[id] = 1;
     save(LS_R, round);
   }
+  function nextOpen(id) {
+    if (!round) return null;
+    var i = round.ids.indexOf(id), n = round.ids.length;
+    if (i < 0) return null;
+    for (var k = 1; k <= n; k++) {
+      var cid = round.ids[(i + k) % n];
+      if (!round.done[cid]) return cid;
+    }
+    return null;
+  }
+  function prevDone(id) {
+    if (!round) return null;
+    var i = round.ids.indexOf(id), n = round.ids.length;
+    if (i < 0) return null;
+    for (var k = 1; k <= n; k++) {
+      var cid = round.ids[(i - k + n * 2) % n];
+      if (round.done[cid]) return cid;
+    }
+    return null;
+  }
 
   var DAY = 86400000;
   function dkey(t) {
@@ -682,8 +702,11 @@
     if (!rec) return viewDashboard();
     var p = rec.p, ch = rec.ch;
     var mks = MISTAKES.filter(function (m) { return m.point === id; });
-    var idx = ch.points.indexOf(p);
-    var prev = ch.points[idx - 1], next = ch.points[idx + 1];
+    var idxN = ch.points.indexOf(p);
+    var chapPrev = ch.points[idxN - 1], chapNext = ch.points[idxN + 1];
+    var prevId = chapPrev ? chapPrev.id : prevDone(p.id);
+    var nextId = chapNext ? chapNext.id : nextOpen(p.id);
+    var prev = prevId ? pointIndex[prevId].p : null, next = nextId ? pointIndex[nextId].p : null;
 
     var html = '<div class="page-head">';
     html += '<div class="crumb"><a href="#/">总览</a> / <a href="#/ch/' + ch.n + '">Ch' + ch.n + ' ' + esc(ch.name) + '</a> / ' + p.id + '</div>';
@@ -697,7 +720,7 @@
     html += relatedBlock(p.id);
     html += '<div class="acts nav-acts">';
     html += prev
-      ? '<a class="btn navside prev" href="#/p/' + prev.id + '">← ' + esc(prev.t) + '</a>'
+      ? '<a class="btn navside prev" href="#/p/' + prev.id + '" title="' + esc(prev.t) + '">← 上一个</a>'
       : '<span class="navside prev nav-off"></span>';
     html += '<div class="grades">';
     html += '<button class="btn g0" data-grade="0" data-id="' + p.id + '">忘了<span class="rev-key">1</span></button>';
@@ -705,7 +728,7 @@
     html += '<button class="btn g2" data-grade="2" data-id="' + p.id + '">记住了<span class="rev-key">3</span></button>';
     html += '</div>';
     html += next
-      ? '<a class="btn navside next" href="#/p/' + next.id + '">' + esc(next.t) + ' →</a>'
+      ? '<a class="btn navside next" href="#/p/' + next.id + '" title="' + esc(next.t) + '">下一个 →</a>'
       : '<span class="navside next nav-off"></span>';
     html += '</div></div></div>';
 
@@ -845,6 +868,7 @@
     return { id: id, p: o.p, ch: o.ch, errs: errCount(id), due: isDue(id) };
   }
 
+  var peekId = null;
   function ensureSession() { ensureRound(false); }
   function startSession() { ensureRound(false); location.hash = '#/review/play'; }
 
@@ -852,17 +876,20 @@
     ensureRound(false);
     var ids = roundTodo();
     var total = round.ids.length, doneN = total - ids.length;
+    var peek = (peekId && pointIndex[peekId]) ? peekId : null;
 
-    if (!ids.length) {
+    if (!ids.length && !peek) {
       return '<div class="rev-stage"><div class="tile rev-done"><div class="big">这一轮 ' + total + ' 张全部过完了</div>' +
         '<div class="sub">下一轮按这一轮的结果重排：错了的、忘了的排前面，已经稳的排后面。</div>' +
         '<div class="rev-acts"><a class="btn primary" href="#" data-newround="1">再来一轮</a>' +
         '<a class="btn" href="#/review">回到队列</a></div></div></div>';
     }
 
-    var cur = itemFor(ids[0]);
+    var curId = peek || ids[0];
+    var cur = itemFor(curId);
+    var isDone = peek ? true : false;
     var pct = Math.round(doneN / total * 100);
-    var html = '<div class="rev-stage"><div class="rev-bar"><span>本轮 ' + (doneN + 1) + ' / ' + total + '</span>' +
+    var html = '<div class="rev-stage"><div class="rev-bar"><span>本轮 ' + (doneN + (peek ? 0 : 1)) + ' / ' + total + '</span>' +
       '<div class="track"><i style="width:' + pct + '%"></i></div>' +
       '<span>剩余 ' + ids.length + '</span></div>';
 
@@ -872,14 +899,17 @@
     if (cur.errs) html += '<div class="note" style="margin-top:14px">这个考点累计错 ' + cur.errs + ' 次。</div>';
     html += '</div></div>';
 
+    var pv = prevDone(curId);
     html += '<div class="acts nav-acts">' +
-      '<a class="btn navside prev" href="#/review">← 队列</a>' +
+      (pv ? '<button class="btn navside prev" data-peek="' + pv + '">← 上一个</button>'
+          : '<span class="navside prev nav-off"></span>') +
       '<div class="grades">' +
       '<button class="btn g0" data-grade="0" data-id="' + cur.id + '">忘了<span class="rev-key">1</span></button>' +
       '<button class="btn g1" data-grade="1" data-id="' + cur.id + '">模糊<span class="rev-key">2</span></button>' +
       '<button class="btn g2" data-grade="2" data-id="' + cur.id + '">记住了<span class="rev-key">3</span></button>' +
       '</div>' +
-      '<button class="btn navside next" data-skip="' + cur.id + '">跳过 →</button>' +
+      '<button class="btn navside next" data-next="' + cur.id + '">' +
+        (isDone ? '下一个 →' : '跳过 →') + '</button>' +
       '</div>';
     html += '</div>';
     return html;
@@ -1192,7 +1222,14 @@
       var id = t.getAttribute('data-id');
       var g = Number(t.getAttribute('data-grade'));
       var st = gradePoint(id, g);
+      peekId = null;
       roundDone(id);
+      if (location.hash.indexOf('#/p/') >= 0) {
+        var rec0 = pointIndex[id];
+        var inCh = rec0 ? rec0.ch.points[rec0.ch.points.indexOf(rec0.p) + 1] : null;
+        var nxId = inCh ? inCh.id : nextOpen(id);
+        if (nxId) { location.hash = '#/p/' + nxId; return; }
+      }
       render();
       if (location.hash.indexOf('/review/play') >= 0) window.scrollTo(0, 0);
       else flash('已记录：' + LV[st.lvl] + ' · 下次 ' + new Date(st.due).toLocaleDateString('zh-CN'));
@@ -1204,6 +1241,24 @@
       cleared[mid] = !cleared[mid];
       save(LS_C, cleared);
       render();
+      return;
+    }
+    var pk = e.target.closest('[data-peek]');
+    if (pk) {
+      e.preventDefault();
+      peekId = pk.getAttribute('data-peek');
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var nx = e.target.closest('[data-next]');
+    if (nx) {
+      e.preventDefault();
+      var nid = nx.getAttribute('data-next');
+      peekId = null;
+      if (round && !round.done[nid]) roundDone(nid);
+      render();
+      window.scrollTo(0, 0);
       return;
     }
     var sk = e.target.closest('[data-skip]');
