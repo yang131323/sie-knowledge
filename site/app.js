@@ -906,8 +906,8 @@
       '<button class="btn g1" data-grade="1" data-id="' + cur.id + '">模糊<span class="rev-key">2</span></button>' +
       '<button class="btn g2" data-grade="2" data-id="' + cur.id + '">记住了<span class="rev-key">3</span></button>' +
       '</div>' +
-      '<button class="btn navside next" data-next="' + cur.id + '">' +
-        (isDone ? '下一个 →' : '跳过 →') + '</button>' +
+      '<button class="btn navside next" data-next="' + cur.id + '"' +
+        (isDone ? ' title="回到本轮"' : ' title="跳过这张，本轮不再出现"') + '>下一个 →</button>' +
       '</div>';
     html += '</div>';
     return html;
