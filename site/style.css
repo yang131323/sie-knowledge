@@ -428,7 +428,7 @@ h2 .stars{font-size:14px;letter-spacing:2px;margin-left:4px}
 .acts.nav-acts .grades .btn{white-space:nowrap;flex:0 0 auto}
 .acts.nav-acts .navside{flex:0 0 auto;max-width:24%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
 .acts.nav-acts .navside.next{text-align:right}
-.acts.nav-acts .nav-off{visibility:hidden}
+.acts.nav-acts .nav-off{opacity:.34;cursor:not-allowed;background:transparent;border-style:dashed;color:var(--muted);pointer-events:none}
 @media (max-width:760px){
   .acts.nav-acts{flex-wrap:wrap;row-gap:10px;gap:10px}
   .acts.nav-acts .grades{order:-1;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}

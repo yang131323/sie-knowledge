@@ -19,8 +19,9 @@
 
   var chapters = CONTENT.chapters;
   var pointIndex = {};
+  var FLAT = [];
   chapters.forEach(function (ch) {
-    ch.points.forEach(function (p) { pointIndex[p.id] = { p: p, ch: ch }; });
+    ch.points.forEach(function (p) { pointIndex[p.id] = { p: p, ch: ch }; FLAT.push(p.id); });
   });
 
   /* ---------------- storage ---------------- */
@@ -124,21 +125,19 @@
   }
   function nextOpen(id) {
     if (!round) return null;
-    var i = round.ids.indexOf(id), n = round.ids.length;
+    var i = round.ids.indexOf(id);
     if (i < 0) return null;
-    for (var k = 1; k <= n; k++) {
-      var cid = round.ids[(i + k) % n];
-      if (!round.done[cid]) return cid;
+    for (var k = i + 1; k < round.ids.length; k++) {
+      if (!round.done[round.ids[k]]) return round.ids[k];
     }
     return null;
   }
   function prevDone(id) {
     if (!round) return null;
-    var i = round.ids.indexOf(id), n = round.ids.length;
+    var i = round.ids.indexOf(id);
     if (i < 0) return null;
-    for (var k = 1; k <= n; k++) {
-      var cid = round.ids[(i - k + n * 2) % n];
-      if (round.done[cid]) return cid;
+    for (var k = i - 1; k >= 0; k--) {
+      if (round.done[round.ids[k]]) return round.ids[k];
     }
     return null;
   }
@@ -702,10 +701,9 @@
     if (!rec) return viewDashboard();
     var p = rec.p, ch = rec.ch;
     var mks = MISTAKES.filter(function (m) { return m.point === id; });
-    var idxN = ch.points.indexOf(p);
-    var chapPrev = ch.points[idxN - 1], chapNext = ch.points[idxN + 1];
-    var prevId = chapPrev ? chapPrev.id : prevDone(p.id);
-    var nextId = chapNext ? chapNext.id : nextOpen(p.id);
+    var fi = FLAT.indexOf(p.id);
+    var prevId = fi > 0 ? FLAT[fi - 1] : null;
+    var nextId = (fi >= 0 && fi < FLAT.length - 1) ? FLAT[fi + 1] : null;
     var prev = prevId ? pointIndex[prevId].p : null, next = nextId ? pointIndex[nextId].p : null;
 
     var html = '<div class="page-head">';
@@ -721,7 +719,7 @@
     html += '<div class="acts nav-acts">';
     html += prev
       ? '<a class="btn navside prev" href="#/p/' + prev.id + '" title="' + esc(prev.t) + '">← 上一个</a>'
-      : '<span class="navside prev nav-off"></span>';
+      : '<span class="btn navside prev nav-off" aria-disabled="true">← 上一个</span>';
     html += '<div class="grades">';
     html += '<button class="btn g0" data-grade="0" data-id="' + p.id + '">忘了<span class="rev-key">1</span></button>';
     html += '<button class="btn g1" data-grade="1" data-id="' + p.id + '">模糊<span class="rev-key">2</span></button>';
@@ -729,7 +727,7 @@
     html += '</div>';
     html += next
       ? '<a class="btn navside next" href="#/p/' + next.id + '" title="' + esc(next.t) + '">下一个 →</a>'
-      : '<span class="navside next nav-off"></span>';
+      : '<span class="btn navside next nav-off" aria-disabled="true">下一个 →</span>';
     html += '</div></div></div>';
 
     html += '<div class="side">';
@@ -902,7 +900,7 @@
     var pv = prevDone(curId);
     html += '<div class="acts nav-acts">' +
       (pv ? '<button class="btn navside prev" data-peek="' + pv + '">← 上一个</button>'
-          : '<span class="navside prev nav-off"></span>') +
+          : '<span class="btn navside prev nav-off" aria-disabled="true">← 上一个</span>') +
       '<div class="grades">' +
       '<button class="btn g0" data-grade="0" data-id="' + cur.id + '">忘了<span class="rev-key">1</span></button>' +
       '<button class="btn g1" data-grade="1" data-id="' + cur.id + '">模糊<span class="rev-key">2</span></button>' +
@@ -1225,10 +1223,8 @@
       peekId = null;
       roundDone(id);
       if (location.hash.indexOf('#/p/') >= 0) {
-        var rec0 = pointIndex[id];
-        var inCh = rec0 ? rec0.ch.points[rec0.ch.points.indexOf(rec0.p) + 1] : null;
-        var nxId = inCh ? inCh.id : nextOpen(id);
-        if (nxId) { location.hash = '#/p/' + nxId; return; }
+        var fi2 = FLAT.indexOf(id);
+        if (fi2 >= 0 && fi2 < FLAT.length - 1) { location.hash = '#/p/' + FLAT[fi2 + 1]; return; }
       }
       render();
       if (location.hash.indexOf('/review/play') >= 0) window.scrollTo(0, 0);
