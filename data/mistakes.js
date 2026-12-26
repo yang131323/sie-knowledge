@@ -507,6 +507,12 @@ const SIE_MISTAKES = [
     stemCn:'分析收益债时，下列哪一项最不可能是关键考虑因素？',
     why:'把费率契约（rate covenant）当成了次要条款。收益债靠项目收费还本息，费率契约正是它唯一的还款保障，可行性研究、资金运用顺序同样核心；真正不相关的是房地产税（property taxes）——那是靠征税权偿还的一般责任债的偿付来源。题干是 LEAST likely 反问题，先分辨哪些属于「项目现金流」分析，不属于的那项就是答案。',
     cleared:false },
+  { id:'M05-Q78', mock:5, date:'2026-12-27', q:'Q78', point:'C16-18', cause:'K',
+    mine:'A', answer:'C',
+    stem:'Regarding Form 10-K, which of the following statements is accurate?',
+    stemCn:'关于 Form 10-K，下列哪项陈述是正确的？',
+    why:'把 10-K 当成了季度申报。10-K 是年度报告，在发行人财年结束时提交（含经审计财务报表与业务、风险、管理层讨论）；季度报告是 Form 10-Q。委托投票信息走 proxy statement（DEF 14A），也不是 10-K；更不存在按月提交的周期报告。区分四张表：10-K 年度、10-Q 季度、8-K 重大事件、DEF 14A 委托书。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
