@@ -453,6 +453,12 @@ const SIE_MISTAKES = [
     stemCn:'根据《银行保密法》与反洗钱规则，券商在下列哪种情形下必须提交货币交易报告（CTR）？',
     why:'原题复现：与 M03-Q50 同一道题、又选了同一个错项 B（两万美元个人支票）。CTR 先看是不是通货（现金），再看金额是否超过一万美元：A 无记名债券是证券、B 个人支票、D 信用卡便利支票都不是现金，只有 C 的 11,000 美元现金存款触发。',
     cleared:false },
+  { id:'M05-Q30', mock:5, date:'2026-12-26', q:'Q30', point:'C16-03', cause:'K',
+    mine:'D', answer:'A',
+    stem:"A broker-dealer wants to employ an individual who is currently subject to statutory disqualification. Which of the following statements about this situation is NOT accurate?",
+    stemCn:'某券商希望雇用一名目前处于法定取消资格状态的人员。关于这种情况，下列哪项陈述是不准确的？',
+    why:'没学过被取消资格后的复出流程，所以把真正正确的 D 当成了错误项。复出只有一条路：由会员公司向 FINRA 提交申请（MC-400，资格申请程序），个人不能自己递；FINRA 批准后通常附加强化监督（heightened supervision）。A「一律禁止注册十年」是编出来的，才是选项里唯一不准确的。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
