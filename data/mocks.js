@@ -44,9 +44,9 @@ const SIE_MOCKS = [
   },
   {
     n: 4, date: '2026-12-16', finished: true,
-    total: 75, answered: 75, correct: 66, wrong: 9, recorded: 0,
+    total: 75, answered: 75, correct: 66, wrong: 9, recorded: 12,
     pct: 88, seconds: 5954,
-    note: '全部做完，88% 通过（及格线 70%）。用时 99:14，平均 79 秒/题。板块合计 71 对 / 85 比头部 66 多 5，差额为答对的预试题。',
+    note: '全部做完，88% 通过（及格线 70%）。用时 99:14，平均 79 秒/题。板块合计 71 对 / 85 比头部 66 多 5，差额为答对的预试题。注意：台账已录 12 道错题（Q12/Q31/Q40/Q41/Q44/Q45/Q49/Q60/Q62/Q64/Q68/Q70，原误挂 Mock 5），比平台头部的 9 错多 3 道，差额待核对成绩页后修正头部数字。',
     sections: [
       { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 33, total: 41 },
       { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 19, total: 22 },
@@ -56,9 +56,9 @@ const SIE_MOCKS = [
   },
   {
     n: 5, date: '2026-12-26', finished: true,
-    total: 75, answered: 75, correct: 61, wrong: 14, recorded: 12, unattempted: 0,
+    total: 75, answered: 75, correct: 61, wrong: 14, recorded: 2, unattempted: 0,
     pct: 81, seconds: 5286,
-    note: '81%，61 对 14 错，用时 88:06（约 70 秒/题，比 Mock 3 快 22 分钟）。及格线 70% 约 53 题，本次超出 8 题。板块合计 69 对 / 85，比头部 61 多 8，差额是答对的预试题。最弱板块仍是产品（77%）。',
+    note: '81%，61 对 14 错，用时 88:06（约 70 秒/题，比 Mock 3 快 22 分钟）。及格线 70% 约 53 题，本次超出 8 题。板块合计 69 对 / 85，比头部 61 多 8，差额是答对的预试题。最弱板块仍是产品（77%）。台账目前只录了 Q6、Q11 两道（其余 12 道曾误挂本套，已更正回 Mock 4）。',
     sections: [
       { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 24, total: 31 },
       { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 25, total: 30 },
