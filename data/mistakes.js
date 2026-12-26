@@ -477,6 +477,12 @@ const SIE_MISTAKES = [
     stemCn:'券商提交投标、向发行人买入整笔发行的市政债，这种承销方式称为：',
     why:'原题复现：与 M02-Q50 同一道题、又选了同一个错项 B（all or none）。题干关键词是「broker-dealers submit bids」——多家券商投标竞争承销权、最低利息成本中标，这是 competitive（竞标承销）。all or none 与 best efforts 都属于「销售承诺方式」（卖不完是否取消），不是选择承销商的方式；negotiated 是发行人直接指定一家承销商，没有投标。',
     cleared:false },
+  { id:'M05-Q43', mock:5, date:'2026-12-26', q:'Q43', point:'C07-01', cause:'C',
+    mine:'D', answer:'B',
+    stem:'An investor buys a 4% corporate bond at 98 with ten years remaining until maturity. The bond is now quoted at 101. What dollar amount of interest will the investor receive at the next interest payment date?',
+    stemCn:'一名投资者以 98 的价格买入一只 4% 的公司债，距到期还有 10 年。该债券目前报价为 101。投资者在下一次付息日将收到多少美元的利息？',
+    why:'票面利率乘面值算对了 4% × $1,000 = 年息 $40，但忘了公司债按半年付息，每次只付 $40 ÷ 2 = $20，把全年金额当成了单次。买入价 98 与现价 101 都是干扰项：它们影响收益率（yield），不影响美元利息，利息只按面值算。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
