@@ -501,6 +501,12 @@ const SIE_MISTAKES = [
     stemCn:'下列各项投资组合方法均建立在有效市场假说（EMH）之上，除了：',
     why:'把「买入并持有」（buy and hold）当成了主动策略。EMH 下价格已反映信息，少交易、长期持有正是接受有效性的被动做法，与指数化、系统性再平衡同属一类；真正与 EMH 相反的是行业轮动（sector rotation），它押注某些行业将跑赢、本质是主动择行业。判断题干四个词里有没有「预测谁会赢」。',
     cleared:false },
+  { id:'M05-Q71', mock:5, date:'2026-12-27', q:'Q71', point:'C08-02', cause:'K',
+    mine:'D', answer:'B',
+    stem:'When analyzing a revenue bond, which of the following would LEAST likely be a key consideration?',
+    stemCn:'分析收益债时，下列哪一项最不可能是关键考虑因素？',
+    why:'把费率契约（rate covenant）当成了次要条款。收益债靠项目收费还本息，费率契约正是它唯一的还款保障，可行性研究、资金运用顺序同样核心；真正不相关的是房地产税（property taxes）——那是靠征税权偿还的一般责任债的偿付来源。题干是 LEAST likely 反问题，先分辨哪些属于「项目现金流」分析，不属于的那项就是答案。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
