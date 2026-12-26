@@ -519,6 +519,12 @@ const SIE_MISTAKES = [
     stemCn:'关于可撤销信托（常称为生前信托），下列哪项陈述是正确的？',
     why:'与 M02-Q57 同题、同选项重犯：又选了 C（资产不计入委托人遗产）。可撤销信托里委托人保留撤销权，注资后仍控制资产（D 对）；但正因为还能拿回，资产全额计入遗产、不省遗产税、不隔离债权人；委托人死亡后转为不可撤销；受益人在委托人活着时没有控制权。它能省的是 probate 认证程序，不是税。',
     cleared:false },
+  { id:'M05-Q83', mock:5, date:'2026-12-27', q:'Q83', point:'C12-10', cause:'K',
+    mine:'D', answer:'B',
+    stem:'Under the telemarketing and Do Not Call rules, which of the following firm practices is required in order to remain compliant when placing calls to prospective customers?',
+    stemCn:'根据电话营销与勿扰（Do Not Call）规则，券商在向潜在客户拨打电话时，采取下列哪项做法才合规？',
+    why:'不知道「31 天清洗」这条硬数字，也没抓住「名单必须公司集中维护」。正确做法是对照全国勿扰名单的数据更新距今不超过 31 天（B）。A 的 45 天是编造的（内部登记时限不超过 30 天）；C 的「最长五年」错（登记后持续遵守，5 年是记录保存期）；D 靠每个 RR 的个人名单不合规，公司必须有书面程序、培训与集中维护的内部名单。该题平台标为预试题（不计分），按口径仍入台账。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
