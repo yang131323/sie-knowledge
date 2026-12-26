@@ -495,6 +495,12 @@ const SIE_MISTAKES = [
     stemCn:'一名投资者数年间向传统 IRA 累计缴入 30,000 美元。到开始领取分配时，该 IRA 已值 50,000 美元。若投资者从 IRA 取出 30,000 美元，下列哪项正确描述了这笔取款的税务处理？',
     why:'把 IRA 取款当成了资本利得。传统 IRA 的供款是税前资金、账户内增值递延，这两部分都没被征过税，取款时全额按普通所得（ordinary income）征税，不是只对收益征、也不是资本利得税率；$30,000 全部计入当年普通所得。这项是平台预试题（不计分），按口径仍入台账。',
     cleared:false },
+  { id:'M05-Q60', mock:5, date:'2026-12-26', q:'Q60', point:'C13-02', cause:'K',
+    mine:'B', answer:'D',
+    stem:'Each of the following portfolio approaches is grounded in the Efficient Market Hypothesis, EXCEPT:',
+    stemCn:'下列各项投资组合方法均建立在有效市场假说（EMH）之上，除了：',
+    why:'把「买入并持有」（buy and hold）当成了主动策略。EMH 下价格已反映信息，少交易、长期持有正是接受有效性的被动做法，与指数化、系统性再平衡同属一类；真正与 EMH 相反的是行业轮动（sector rotation），它押注某些行业将跑赢、本质是主动择行业。判断题干四个词里有没有「预测谁会赢」。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
