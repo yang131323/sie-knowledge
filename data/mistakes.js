@@ -489,6 +489,12 @@ const SIE_MISTAKES = [
     stemCn:'一名注册代表未在规定期限内完成监管要素（Regulatory Element）继续教育。此人将面临什么后果？',
     why:'被两个编造出来的数字带偏：没有「完成后再停用至少 60 天」的等待期，也没有「首次罚款 $1,000」。实际后果只有一条：未完成即转为 CE inactive（停用），不能从事需要注册的业务，完成要求后立即恢复激活。C16-04 同一考点本轮已错第三次（Q23 覆盖范围、Q49 旧规周年日、Q44 后果）。',
     cleared:false },
+  { id:'M05-Q55', mock:5, date:'2026-12-26', q:'Q55', point:'C15-07', cause:'K',
+    mine:'D', answer:'C',
+    stem:'An investor has contributed a total of $30,000 to a traditional IRA over several years. By the time the investor begins taking distributions, the IRA is worth $50,000. If the investor takes a $30,000 distribution from the IRA, which statement correctly describes the tax treatment of that $30,000 withdrawal?',
+    stemCn:'一名投资者数年间向传统 IRA 累计缴入 30,000 美元。到开始领取分配时，该 IRA 已值 50,000 美元。若投资者从 IRA 取出 30,000 美元，下列哪项正确描述了这笔取款的税务处理？',
+    why:'把 IRA 取款当成了资本利得。传统 IRA 的供款是税前资金、账户内增值递延，这两部分都没被征过税，取款时全额按普通所得（ordinary income）征税，不是只对收益征、也不是资本利得税率；$30,000 全部计入当年普通所得。这项是平台预试题（不计分），按口径仍入台账。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
