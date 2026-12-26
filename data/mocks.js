@@ -53,7 +53,19 @@ const SIE_MOCKS = [
       { name: 'Knowledge of Capital Markets', cn: '资本市场知识', sec: 1, correct: 10, total: 12 },
       { name: 'Overview of the Regulatory Framework', cn: '监管框架概述', sec: 4, correct: 9, total: 10 }
     ]
-  }
+  },
+  {
+    n: 5, date: '2026-12-26', finished: true,
+    total: 75, answered: 75, correct: 61, wrong: 14, recorded: 12, unattempted: 0,
+    pct: 81, seconds: 5286,
+    note: '81%，61 对 14 错，用时 88:06（约 70 秒/题，比 Mock 3 快 22 分钟）。及格线 70% 约 53 题，本次超出 8 题。板块合计 69 对 / 85，比头部 61 多 8，差额是答对的预试题。最弱板块仍是产品（77%）。',
+    sections: [
+      { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 24, total: 31 },
+      { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 25, total: 30 },
+      { name: 'Knowledge of Capital Markets', cn: '资本市场知识', sec: 1, correct: 9, total: 11 },
+      { name: 'Overview of the Regulatory Framework', cn: '监管框架概述', sec: 4, correct: 11, total: 13 }
+    ]
+  },
 ];
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { SIE_MOCKS };
