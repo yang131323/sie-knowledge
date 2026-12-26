@@ -483,6 +483,12 @@ const SIE_MISTAKES = [
     stemCn:'一名投资者以 98 的价格买入一只 4% 的公司债，距到期还有 10 年。该债券目前报价为 101。投资者在下一次付息日将收到多少美元的利息？',
     why:'票面利率乘面值算对了 4% × $1,000 = 年息 $40，但忘了公司债按半年付息，每次只付 $40 ÷ 2 = $20，把全年金额当成了单次。买入价 98 与现价 101 都是干扰项：它们影响收益率（yield），不影响美元利息，利息只按面值算。',
     cleared:false },
+  { id:'M05-Q44', mock:5, date:'2026-12-26', q:'Q44', point:'C16-04', cause:'K',
+    mine:'B', answer:'A',
+    stem:'A registered representative fails to complete their required Regulatory Element continuing education within the required time frame. What consequence will this person face?',
+    stemCn:'一名注册代表未在规定期限内完成监管要素（Regulatory Element）继续教育。此人将面临什么后果？',
+    why:'被两个编造出来的数字带偏：没有「完成后再停用至少 60 天」的等待期，也没有「首次罚款 $1,000」。实际后果只有一条：未完成即转为 CE inactive（停用），不能从事需要注册的业务，完成要求后立即恢复激活。C16-04 同一考点本轮已错第三次（Q23 覆盖范围、Q49 旧规周年日、Q44 后果）。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
