@@ -465,6 +465,12 @@ const SIE_MISTAKES = [
     stemCn:'抵押信托债券最恰当的描述是，它是一种满足下列哪项的公司债券：',
     why:'不认识 collateral trust bond 这个术语，用「破产重整才发债」之类常识去猜了 C。定义只看抵押品：抵押信托债券押的是发行人所持有的股票与债券组合（由受托人保管），选 B；A 说运输公司是设备信托凭证、D 说母公司资产是保证债券、C 说破产状态与定义无关。',
     cleared:false },
+  { id:'M05-Q33', mock:5, date:'2026-12-26', q:'Q33', point:'C09-09', cause:'K',
+    mine:'B', answer:'A',
+    stem:'A customer is contributing $1,000 each month to a variable annuity as part of her retirement savings. During this contribution (accumulation) phase, what will she be purchasing with each monthly payment?',
+    stemCn:'一名客户每月向变额年金缴入 1,000 美元作为退休储蓄。在这段缴费（积累）期内，她每月缴费买到的是什么？',
+    why:'把「每月缴固定金额」当成了「买到固定数量的单位」。变额年金的单位价格随独立账户市值每天变动，同样的 1,000 美元在净值低时多买几份、高时少买几份，所以买到的是变动数量的积累单位（varying number of accumulation units）；年金单位（annuity units）要到年金化进入领取期才出现，此时才固定数量。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
