@@ -79,7 +79,7 @@ Mock 对象：`{ n, date, finished, total, answered, correct, wrong, recorded, p
 | --- | --- |
 | 考点 | 150（5:11 6:12 7:13 8:8 9:13 10:7 11:11 12:16 13:12 14:14 15:9 16:24） |
 | 术语表 | 各章 glossary 共 2237 条 + 通用名词 122 + 机构法规产品角色 102 |
-| 错题 | 76 条（Mock1 8 / Mock2 28 / Mock3 23 / Mock4 12 / Mock5 5） |
+| 错题 | 77 条（Mock1 8 / Mock2 28 / Mock3 23 / Mock4 12 / Mock5 6） |
 | Mock | 5 次：18% → 36% → 72% → 88% → 81% |
 | 蒙对/理解错 | 6 条，计入 3★ |
 

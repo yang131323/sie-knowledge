@@ -459,6 +459,12 @@ const SIE_MISTAKES = [
     stemCn:'某券商希望雇用一名目前处于法定取消资格状态的人员。关于这种情况，下列哪项陈述是不准确的？',
     why:'没学过被取消资格后的复出流程，所以把真正正确的 D 当成了错误项。复出只有一条路：由会员公司向 FINRA 提交申请（MC-400，资格申请程序），个人不能自己递；FINRA 批准后通常附加强化监督（heightened supervision）。A「一律禁止注册十年」是编出来的，才是选项里唯一不准确的。',
     cleared:false },
+  { id:'M05-Q32', mock:5, date:'2026-12-26', q:'Q32', point:'C07-03', cause:'K',
+    mine:'C', answer:'B',
+    stem:'A collateral trust bond is best described as a corporate bond that is:',
+    stemCn:'抵押信托债券最恰当的描述是，它是一种满足下列哪项的公司债券：',
+    why:'不认识 collateral trust bond 这个术语，用「破产重整才发债」之类常识去猜了 C。定义只看抵押品：抵押信托债券押的是发行人所持有的股票与债券组合（由受托人保管），选 B；A 说运输公司是设备信托凭证、D 说母公司资产是保证债券、C 说破产状态与定义无关。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
