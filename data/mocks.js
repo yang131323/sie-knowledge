@@ -4,6 +4,9 @@
  * 说明：sections 由平台原样给出，含不计分预试题，故 total 合计 85；
  *       与头部（75 计分题）口径不同——板块多出来的是「答对的预试题」，保留原值不做换算。
  *       answered = 作答的计分题数，recorded = 已录入台账的错题数。
+ * 口径：recorded 可以大于 wrong，不是数据错误。截图会连不计分的预试题一起给出，
+ *       答错预试题不进计分，却会进台账，因此「台账条数 − wrong = 答错的预试题数」。
+ *       例：Mock 4 wrong 9、台账 12，差的 3 道是预试题；Mock 3 wrong 21、台账 23，差 2 道。
  */
 const SIE_MOCKS = [
   {
@@ -46,7 +49,7 @@ const SIE_MOCKS = [
     n: 4, date: '2026-12-16', finished: true,
     total: 75, answered: 75, correct: 66, wrong: 9, recorded: 12,
     pct: 88, seconds: 5954,
-    note: '全部做完，88% 通过（及格线 70%）。用时 99:14，平均 79 秒/题。板块合计 71 对 / 85 比头部 66 多 5，差额为答对的预试题。注意：台账已录 12 道错题（Q12/Q31/Q40/Q41/Q44/Q45/Q49/Q60/Q62/Q64/Q68/Q70，原误挂 Mock 5），比平台头部的 9 错多 3 道，差额待核对成绩页后修正头部数字。',
+    note: '全部做完，88% 通过（及格线 70%）。用时 99:14，平均 79 秒/题。板块合计 71 对 / 85 比头部 66 多 5，差额为答对的预试题。台账已录 12 道错题（Q12/Q31/Q40/Q41/Q44/Q45/Q49/Q60/Q62/Q64/Q68/Q70），比头部 9 错多 3 道——多出的 3 道是不计分的预试题，答错不进计分但会进台账。',
     sections: [
       { name: 'Understanding Products and Their Risks', cn: '理解产品及其风险', sec: 2, correct: 33, total: 41 },
       { name: 'Understanding Trading, Customer Accounts and Prohibited Activities', cn: '理解交易、客户账户与禁止行为', sec: 3, correct: 19, total: 22 },
