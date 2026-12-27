@@ -609,6 +609,12 @@ const SIE_MISTAKES = [
     stemCn:'短期国库券（T-bills）可按下列所有原始期限发行，除了哪一项？',
     why:'不熟悉 17 周国库券的存在。国库券标准原始期限是 4、8、13、17、26、52 周；17 周是常规发行的品种，32 周从来不是标准期限。这是 EXCEPT 负向题，要挑出不存在的那个，32 周才对；你选的 17 周是真实存在的。',
     cleared:false },
+  { id:'M06-Q80', mock:6, date:'2026-12-28', q:'Q80', point:'C11-09', cause:'C',
+    mine:'B', answer:'D',
+    stem:'A customer purchases 100 shares of ABC at $35 per share and at the same time buys 1 ABC Jan 35 put for a $3 premium. At what stock price per share at expiration will the customer be at the breakeven point on this combined position?',
+    stemCn:'一名客户以每股 35 美元买入 100 股 ABC，同时以 3 美元权利金买入 1 份 ABC 1 月 35 看跌期权。到期时股价为多少时，这个组合头寸处于平衡点？',
+    why:'把保护性看跌的平衡点算成了行权价减权利金（35−3=32），那是单独买看跌的平衡点。持股加买看跌的平衡点 = 股票买入价 + 付出的权利金 = 35+3 = $38；$32 是保护生效后锁定最大亏损的情况，不是组合的平衡点。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
