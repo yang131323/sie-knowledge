@@ -585,6 +585,12 @@ const SIE_MISTAKES = [
     stemCn:'一名客户目前持有一份固定年金，希望把这笔投资转入 ABC 变额年金的成长与收益独立账户。完成这项转移的适当方式是什么？',
     why:'把年金换合同当成了券商转户。把固定年金换成变额年金、保持递延纳税延续，要走第 1035 条交换（Section 1035 exchange），由保险公司按国税局规则办理；ACATS 是券商之间转移证券账户的系统，管不了年金合同之间（或同一保险公司内）的更换。12b-1 费与后端收费是费用，不是换合同的办法。该题平台标为预试题（不计分），按口径仍入台账。',
     cleared:false },
+  { id:'M06-Q49', mock:6, date:'2026-12-28', q:'Q49', point:'C12-07', cause:'C',
+    mine:'B', answer:'C',
+    stem:'A client opens a new margin account and their first trade is to sell short $1,500 of stock. How much must the client deposit as the initial requirement?',
+    stemCn:'一名客户新开保证金账户，第一笔交易是卖空 1,500 美元的股票。客户必须存入多少初始保证金？',
+    why:'算出了 $1,500 的 100% 就交了全额，漏掉最低门槛。新开保证金账户的首次卖空适用最低要求：$2,000 与卖空金额 50% 取较高者。$1,500 的 50% 是 $750，低于 $2,000，所以必须存 $2,000（也高于 $1,500 全额本身）。卖空永远不能免掉最低存款。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },

@@ -4092,6 +4092,7 @@ const SIE_CONTENT = {
           traps: [
             '低于两千不是交两千，而是全额付款。',
             '只算百分之五十不看最低门槛，例如卖空三千四百算出交一千七。',
+            '新开保证金账户首次卖空 $1,500 按全额 $1,500 交（M06-Q49 选了 B）：实为 50% 与 $2,000 取高，答案 $2,000。',
             '把初始保证金与追加保证金混为一谈。',
             '把两千美元的最低存款说成 T 条例的规定。', ] },
         { id: 'C12-08', t: '追加保证金与强制平仓', en: 'Margin Calls and Liquidation', aka: ['Fed Call', 'Federal Call', 'Reg T Call', 'Maintenance Margin', 'Forced Sale of Securities'],
