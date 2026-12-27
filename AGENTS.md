@@ -15,7 +15,7 @@
 | `site/` | 前端：`index.html`、`app.js`（路由与视图）、`style.css`、`graph.js`（考点关联图）、`nexus.js`（机构法规关系图） |
 | `data/content.js` | **唯一知识源**：12 章 150 个考点，每章含 glossary |
 | `data/mistakes.js` | 错题台账（当前 73 条） |
-| `data/mocks.js` | 5 次 Mock 战绩 |
+| `data/mocks.js` | 6 次 Mock 战绩 |
 | `data/guessed.js` | 蒙对 / 答对但理由错的记录（星级 3★ 来源） |
 | `data/terms.js` | 通用金融名词 122 条（跨章生效） |
 | `data/refs.js` | 机构 14 / 法规 34 / 产品 14 / 参与角色 21 |
@@ -80,7 +80,7 @@ Mock 对象：`{ n, date, finished, total, answered, correct, wrong, recorded, p
 | 考点 | 150（5:11 6:12 7:13 8:8 9:13 10:7 11:11 12:16 13:12 14:14 15:9 16:24） |
 | 术语表 | 各章 glossary 共 2237 条 + 通用名词 122 + 机构法规产品角色 102 |
 | 错题 | 87 条（Mock1 8 / Mock2 28 / Mock3 23 / Mock4 12 / Mock5 16） |
-| Mock | 5 次：18% → 36% → 72% → 88% → 81% |
+| Mock | 6 次：18% → 36% → 72% → 88% → 81% → 82% |
 | 蒙对/理解错 | 6 条，计入 3★ |
 
 ## 站点关键机制（接手前必须知道）
