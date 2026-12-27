@@ -2295,12 +2295,13 @@ const SIE_CONTENT = {
             '独立董事比例与分散化的两个门槛是高频定义题。',
             '区分管理型公司与单位投资信托：有没有董事会、组合是否固定。',
             '给资产与持仓比例，判断这只基金还能不能叫分散化。',
-            '问面额证书公司的现金流结构。', ],
+            '问面额证书公司的现金流结构：periodic installments + 到期保证 predetermined fixed-dollar amount，选 face-amount certificate company，别看到投资公司就选 UIT（M06-Q16 选了 C）。', ],
           traps: [
             '把 40% 当成上限，实际它是下限。',
             '以为所有投资公司都必须分散化，不分散化也是合法的分类。',
             '把 5% 与 10% 的分母搞混：一个看基金资产，一个看发行人表决权证券。',
-            '以为单位投资信托也有董事会、也能设分销计划。', ] },
+            '以为单位投资信托也有董事会、也能设分销计划。',
+            '把「分期缴款、到期保固定金额」当 UIT（M06-Q16 选了 C）：那是面额证书公司，UIT 到期按市值清算、不保证金额。', ] },
         { id: 'C09-02', t: '开放式、封闭式与单位投资信托', en: 'Open-End, Closed-End, and Unit Investment Trusts', aka: ['Open-End (Mutual) Fund', 'Mutual Fund', 'Closed-End Fund', 'Publicly Traded Fund', 'Unit Investment Trust (UIT)', 'Face-Amount Certificate Company'],
           what: [
             '三类都是依《1940 年投资公司法》注册的投资公司，区别在份额是否固定、能否按净值赎回、在哪里交易。',

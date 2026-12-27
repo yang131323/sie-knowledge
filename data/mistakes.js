@@ -543,6 +543,12 @@ const SIE_MISTAKES = [
     stemCn:'客户持有 1,000 股 DIM 普通股，现价每股 24 美元。DIM 宣布 20% 股票股息。在除权日，下列哪组正确反映客户的新持股数与调整后股价？I. 1,000 股 II. 1,200 股 III. 每股 20 美元 IV. 每股 24 美元',
     why:'把股票股息当成了什么也没发生（选了 I and IV：股数不变、股价不变）。股票股息与正向拆股机制相同：股数乘 1.2 → 1,000 × 1.2 = 1,200 股；总市值不变 → 24 ÷ 1.2 = 每股 20 美元；只增加股数并把价格同比例摊薄，股东财富不变。',
     cleared:false },
+  { id:'M06-Q16', mock:6, date:'2026-12-27', q:'Q16', point:'C09-01', cause:'K',
+    mine:'C', answer:'B',
+    stem:'An investment company in which an investor makes periodic installment payments and, at maturity, is guaranteed to receive a predetermined fixed-dollar amount is best described as a:',
+    stemCn:'一种投资公司：投资者分期缴纳款项，到期保证收到一笔预先确定的固定美元金额。这种投资公司最准确的说法是：',
+    why:'看到「投资公司 + 到期一笔钱」就往 UIT 上靠。UIT 是固定组合、到期按市值清算，不保证固定金额；符合「分期缴款 + 到期保证固定美元金额」的是面额证书公司（face-amount certificate company），它发行类债券的合同，如今已极少见。三个关键词：periodic installments、maturity、predetermined fixed-dollar amount。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
