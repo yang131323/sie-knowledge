@@ -537,6 +537,12 @@ const SIE_MISTAKES = [
     stemCn:'在公司资产负债表上，库存股（Treasury stock）列在哪一板块？',
     why:'把库存股当成公司的一项资产。库存股是公司回购回来的自家股票，记作股东权益里的减项（contra-equity account），减少而不是增加股东权益总额；它也不是流动资产、不是无形资产。判断口诀：公司不能「拥有」自己——回购是收回权益，不是买资产。',
     cleared:false },
+  { id:'M06-Q13', mock:6, date:'2026-12-27', q:'Q13', point:'C06-04', cause:'K',
+    mine:'B', answer:'C',
+    stem:'A client owns 1,000 shares of DIM common stock currently trading at $24 per share. DIM announces a 20% stock dividend. On the ex-dividend date, which combination correctly reflects the client\'s new share position and adjusted share price? I. 1,000 shares II. 1,200 shares III. stock priced at $20 per share IV. stock priced at $24 per share',
+    stemCn:'客户持有 1,000 股 DIM 普通股，现价每股 24 美元。DIM 宣布 20% 股票股息。在除权日，下列哪组正确反映客户的新持股数与调整后股价？I. 1,000 股 II. 1,200 股 III. 每股 20 美元 IV. 每股 24 美元',
+    why:'把股票股息当成了什么也没发生（选了 I and IV：股数不变、股价不变）。股票股息与正向拆股机制相同：股数乘 1.2 → 1,000 × 1.2 = 1,200 股；总市值不变 → 24 ÷ 1.2 = 每股 20 美元；只增加股数并把价格同比例摊薄，股东财富不变。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
