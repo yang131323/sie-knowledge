@@ -549,6 +549,12 @@ const SIE_MISTAKES = [
     stemCn:'一种投资公司：投资者分期缴纳款项，到期保证收到一笔预先确定的固定美元金额。这种投资公司最准确的说法是：',
     why:'看到「投资公司 + 到期一笔钱」就往 UIT 上靠。UIT 是固定组合、到期按市值清算，不保证固定金额；符合「分期缴款 + 到期保证固定美元金额」的是面额证书公司（face-amount certificate company），它发行类债券的合同，如今已极少见。三个关键词：periodic installments、maturity、predetermined fixed-dollar amount。',
     cleared:false },
+  { id:'M06-Q18', mock:6, date:'2026-12-27', q:'Q18', point:'C15-04', cause:'K',
+    mine:'A', answer:'D',
+    stem:'An investor sells shares of DEF common stock at a loss. To avoid triggering the wash sale rule, which of the following DEF securities could the investor repurchase right away?',
+    stemCn:'一名投资者亏本卖出 DEF 普通股。为避免触发洗售规则，该投资者可以立即买回下列哪一种 DEF 证券？',
+    why:'把可转换债券当成「不同的证券」。洗售只看是否「实质相同」：可转债、可转换优先股、买权（call options）、认股权证（warrants）都能变成刚卖掉的那只普通股，买回会触发；不可转换优先股、普通债券、卖权（put）不触发，所以选 D。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
