@@ -525,6 +525,12 @@ const SIE_MISTAKES = [
     stemCn:'根据电话营销与勿扰（Do Not Call）规则，券商在向潜在客户拨打电话时，采取下列哪项做法才合规？',
     why:'不知道「31 天清洗」这条硬数字，也没抓住「名单必须公司集中维护」。正确做法是对照全国勿扰名单的数据更新距今不超过 31 天（B）。A 的 45 天是编造的（内部登记时限不超过 30 天）；C 的「最长五年」错（登记后持续遵守，5 年是记录保存期）；D 靠每个 RR 的个人名单不合规，公司必须有书面程序、培训与集中维护的内部名单。该题平台标为预试题（不计分），按口径仍入台账。',
     cleared:false },
+  { id:'M06-Q03', mock:6, date:'2026-12-27', q:'Q3', point:'C15-07', cause:'K',
+    mine:'B', answer:'C',
+    stem:'A 52-year-old investor has incurred gambling losses and needs to take money out of their Traditional IRA to cover this month\'s rent. What is the tax treatment of this IRA distribution?',
+    stemCn:'一名 52 岁投资者因赌博亏损，需从传统 IRA 中取钱支付本月房租。这笔 IRA 分配款的税务处理是什么？',
+    why:'把 6% 当成了提前取款罚金。传统 IRA 在 59½ 岁前取款且不属例外（房租不是例外）的罚金是 10%，再加当年普通所得税；6% 是超额供款的年税，两个数字张冠李戴。50 岁也不构成任何特权门槛，59½ 才是。另外 RMD 未提的 50% 罚款（SECURE 2.0 已降至 25%）也与 52 岁无关。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },

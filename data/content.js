@@ -6202,7 +6202,8 @@ const SIE_CONTENT = {
             '以为罗斯账户也有生前最低分配要求。',
             '以为罗斯账户的供款可以抵扣，于是把它当成省税工具。',
             '把传统 IRA 取款当资本利得，或以为只有增值部分应税（M05-Q55 选了 D）。',
-            '把五十九岁半的罚金例外记成「任何情况都能免罚」，漏掉合格取款还要满足五年。', ] },
+            '把五十九岁半的罚金例外记成「任何情况都能免罚」，漏掉合格取款还要满足五年。',
+            '把 6% 超额供款税当成提前取款罚金（M06-Q03 选了 6%）；59½ 岁前非例外取款是 10% 罚金。', ] },
         { id: 'C15-08', t: '雇主退休计划：401(k)、403(b)、SEP 与 SIMPLE', en: 'Employer Retirement Plans: 401(k), 403(b), SEP, and SIMPLE', aka: ['Qualified Retirement Plans', 'Tax-Sheltered Annuity (403(b))', 'SEP-IRA', 'Defined Contribution and Defined Benefit Plans'],
           what: [
             { h: '401(k)（营利企业）', items: [
