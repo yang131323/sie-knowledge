@@ -597,6 +597,12 @@ const SIE_MISTAKES = [
     stemCn:'一名客户想通过首次卖空 100 股 GHI（每股 15 美元）来开设新的保证金账户。客户必须存入多少才能满足初始保证金要求（追加保证金通知）？',
     why:'与 M06-Q49 同知识点同选项（100 × $15 = $1,500，又选了 B 全额 $1,500）。新账户首次卖空：50% = $750，与 $2,000 最低门槛取高 → $2,000。做多有小额全额例外、卖空没有。',
     cleared:false },
+  { id:'M06-Q60', mock:6, date:'2026-12-28', q:'Q60', point:'C05-10', cause:'K',
+    mine:'A', answer:'B',
+    stem:'Which state registration method is designed for issuers that want to register their securities with both the SEC and the individual states concurrently?',
+    stemCn:'哪一种州注册方式专为希望同时向美国证券交易委员会（SEC）和各州注册证券的发行人设计？',
+    why:'把三种州注册方式记混了。与联邦注册同步走的叫协调注册（Coordination）：联邦与州两条线同时报、时间进度互相衔接，首次公开发行常用。通知备案（Notification/Filing）是老牌成熟发行人的简易程序，只向州备案；资格认定（Qualification）用于没有联邦注册（如州内发行）时由州审查核准。判别看题干有没有「同时/SEC+州」。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
