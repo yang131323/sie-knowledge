@@ -555,6 +555,12 @@ const SIE_MISTAKES = [
     stemCn:'一名投资者亏本卖出 DEF 普通股。为避免触发洗售规则，该投资者可以立即买回下列哪一种 DEF 证券？',
     why:'把可转换债券当成「不同的证券」。洗售只看是否「实质相同」：可转债、可转换优先股、买权（call options）、认股权证（warrants）都能变成刚卖掉的那只普通股，买回会触发；不可转换优先股、普通债券、卖权（put）不触发，所以选 D。',
     cleared:false },
+  { id:'M06-Q19', mock:6, date:'2026-12-27', q:'Q19', point:'C12-15', cause:'K',
+    mine:'A', answer:'D',
+    stem:'Regarding a member firm\'s suitability obligations when dealing with institutional investors, which statement is accurate?',
+    stemCn:'关于会员公司面对机构投资者时的适当性义务，下列哪项陈述是正确的？',
+    why:'以为机构投资者豁免适当性（选了 A）。不豁免，只是对满足条件的机构客户适用较宽：若能合理认为该机构有能力独立评估风险、且机构明确表示自行独立判断，券商可依赖其判断，客户特定适当性义务比零售账户宽松，所以选 D。QIB（144A 合格机构买方）是私募转售概念，与适当性无关（B 错）；也不是更严（C 错）。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
