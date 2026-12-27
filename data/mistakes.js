@@ -603,6 +603,12 @@ const SIE_MISTAKES = [
     stemCn:'哪一种州注册方式专为希望同时向美国证券交易委员会（SEC）和各州注册证券的发行人设计？',
     why:'把三种州注册方式记混了。与联邦注册同步走的叫协调注册（Coordination）：联邦与州两条线同时报、时间进度互相衔接，首次公开发行常用。通知备案（Notification/Filing）是老牌成熟发行人的简易程序，只向州备案；资格认定（Qualification）用于没有联邦注册（如州内发行）时由州审查核准。判别看题干有没有「同时/SEC+州」。',
     cleared:false },
+  { id:'M06-Q64', mock:6, date:'2026-12-28', q:'Q64', point:'C07-10', cause:'K',
+    mine:'C', answer:'B',
+    stem:'Treasury bills are available with all of the following original maturities, EXCEPT:',
+    stemCn:'短期国库券（T-bills）可按下列所有原始期限发行，除了哪一项？',
+    why:'不熟悉 17 周国库券的存在。国库券标准原始期限是 4、8、13、17、26、52 周；17 周是常规发行的品种，32 周从来不是标准期限。这是 EXCEPT 负向题，要挑出不存在的那个，32 周才对；你选的 17 周是真实存在的。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
