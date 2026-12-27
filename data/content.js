@@ -439,10 +439,11 @@ const SIE_CONTENT = {
                 '判断先看买方是谁：卖给公众或由关联方卖出看 144，只在机构之间转看 144A。', ] }, ],
           exam: [
             '持有期的长度（报告公司六个月、非报告公司一年），以及从哪一天起算。',
-            '144A 的买方资格是机构而不是个人。',
+            '144A 的买方资格是 QIB（合格机构买方），不是 accredited investors、金融业也不是泛称的金融机构（M06-Q23）。',
             '给流通股数与周成交量算关联方可以卖出的数量，注意取较大者。', ],
           traps: [
             '把 144A 用于零售客户，个人再有钱也不是合格机构买方。',
+            '把 144A 的买方写成 accredited investors（M06-Q23 选了 B）：144A 只卖给 QIB；accredited investor 是 D 条例私募概念，含高净值个人。',
             '以为所有 144 转售都受成交量限制，其实只限关联方。',
             '忘记在 1% 与平均周成交量之间取较大者。', ] },
         { id: 'C05-10', t: '州内发行与蓝天法', en: 'Intrastate Offerings and Blue-Sky Laws', aka: ['Rule 147', 'Rule 147A', 'Blue-Sky Laws', 'State Securities Registration', 'Notification, Coordination, and Qualification'],
