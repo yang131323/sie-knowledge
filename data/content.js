@@ -743,11 +743,13 @@ const SIE_CONTENT = {
           exam: [
             '给授权股数、已发行股数与回购数，算流通在外股本。',
             '问库存股有哪些权利（一项都没有）。',
+            '问库存股在资产负债表哪一栏：股东权益（stockholders\' equity）的减项，不是资产（M06-Q09 选了流动资产）。',
             '问哪个口径是计算每股收益的分母。', ],
           traps: [
             '把已发行当成流通在外，忽略库存股。',
             '以为高管持股也算库存股，判断标准是持有人是否为发行人。',
-            '以为库存股仍然有投票权。', ] },
+            '以为库存股仍然有投票权。',
+            '把库存股当资产列报（M06-Q09 选了流动资产）：它是股东权益的减项。', ] },
         { id: 'C06-04', t: '拆股与反向拆股', en: 'Stock Splits and Reverse Splits', aka: ['Forward Stock Split', 'Reverse Stock Split', 'Stock Dividend', 'Cost Basis Adjustment'],
           what: [
             { h: '正向拆股', items: [

@@ -531,6 +531,12 @@ const SIE_MISTAKES = [
     stemCn:'一名 52 岁投资者因赌博亏损，需从传统 IRA 中取钱支付本月房租。这笔 IRA 分配款的税务处理是什么？',
     why:'把 6% 当成了提前取款罚金。传统 IRA 在 59½ 岁前取款且不属例外（房租不是例外）的罚金是 10%，再加当年普通所得税；6% 是超额供款的年税，两个数字张冠李戴。50 岁也不构成任何特权门槛，59½ 才是。另外 RMD 未提的 50% 罚款（SECURE 2.0 已降至 25%）也与 52 岁无关。',
     cleared:false },
+  { id:'M06-Q09', mock:6, date:'2026-12-27', q:'Q9', point:'C13-03', cause:'K',
+    mine:'B', answer:'C',
+    stem:'On a corporation\'s balance sheet, in which section is Treasury stock reported?',
+    stemCn:'在公司资产负债表上，库存股（Treasury stock）列在哪一板块？',
+    why:'把库存股当成公司的一项资产。库存股是公司回购回来的自家股票，记作股东权益里的减项（contra-equity account），减少而不是增加股东权益总额；它也不是流动资产、不是无形资产。判断口诀：公司不能「拥有」自己——回购是收回权益，不是买资产。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
