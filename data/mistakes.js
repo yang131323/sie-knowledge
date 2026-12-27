@@ -573,6 +573,12 @@ const SIE_MISTAKES = [
     stemCn:'根据 Regulation S-P，券商的隐私通知必须包含下列哪些内容，除了哪一项？',
     why:'把「可以向非关联方共享时需要退出权」误当成隐私通知不必写退出权。Reg S-P 的隐私通知必须写明：收集的信息类别、可能披露给的关联方与非关联方的类别、保密与安全政策、以及与某些非关联方共享时客户的退出权（opt-out）。不要求列出具体关联机构的名称，只要求写类别，所以 B 是不必包含的那项。',
     cleared:false },
+  { id:'M06-Q43', mock:6, date:'2026-12-27', q:'Q43', point:'C07-01', cause:'K',
+    mine:'A', answer:'C',
+    stem:'A debt security sold in the United States by a foreign government or foreign corporation that trades in U.S. markets and is denominated in U.S. dollars is known as a:',
+    stemCn:'由外国政府或外国公司在美国市场销售、在美国市场交易、以美元计价的债务证券，被称为：',
+    why:'没认出扬基债券的定义。关键词是「外国发行人 + 美国市场 + 美元计价」：扬基债券（Yankee bond）。选 A 全球共同基金是投资公司不是单一债券；欧洲美元债券虽以美元计价，但在美国境外发行交易；回购协议是短期抵押融资。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
