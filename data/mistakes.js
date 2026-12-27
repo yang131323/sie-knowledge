@@ -579,6 +579,12 @@ const SIE_MISTAKES = [
     stemCn:'由外国政府或外国公司在美国市场销售、在美国市场交易、以美元计价的债务证券，被称为：',
     why:'没认出扬基债券的定义。关键词是「外国发行人 + 美国市场 + 美元计价」：扬基债券（Yankee bond）。选 A 全球共同基金是投资公司不是单一债券；欧洲美元债券虽以美元计价，但在美国境外发行交易；回购协议是短期抵押融资。',
     cleared:false },
+  { id:'M06-Q47', mock:6, date:'2026-12-28', q:'Q47', point:'C09-09', cause:'K',
+    mine:'D', answer:'A',
+    stem:'A client currently holds a fixed annuity and wishes to move this investment into the growth and income separate account of the ABC variable annuity. What is the appropriate way to accomplish this transfer?',
+    stemCn:'一名客户目前持有一份固定年金，希望把这笔投资转入 ABC 变额年金的成长与收益独立账户。完成这项转移的适当方式是什么？',
+    why:'把年金换合同当成了券商转户。把固定年金换成变额年金、保持递延纳税延续，要走第 1035 条交换（Section 1035 exchange），由保险公司按国税局规则办理；ACATS 是券商之间转移证券账户的系统，管不了年金合同之间（或同一保险公司内）的更换。12b-1 费与后端收费是费用，不是换合同的办法。该题平台标为预试题（不计分），按口径仍入台账。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
