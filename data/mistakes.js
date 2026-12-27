@@ -567,6 +567,12 @@ const SIE_MISTAKES = [
     stemCn:'根据 Rule 144A，受限股票持有人可以向哪类投资者转售这些证券？',
     why:'把 144A 的买方资格记成了 accredited investors。144A 的安全港只面向合格机构买方（QIB，Qualified Institutional Buyers）：机构的特定资产门槛（如至少 1 亿美元非关联发行人证券），不是个人、也不是认证投资者——accredited investor 是 D 条例私募概念，含高净值个人，两套定义不能混用。',
     cleared:false },
+  { id:'M06-Q25', mock:6, date:'2026-12-27', q:'Q25', point:'C16-16', cause:'K',
+    mine:'C', answer:'B',
+    stem:'Under Regulation S-P, a broker-dealer\'s privacy notice must contain all of the following details, EXCEPT which one?',
+    stemCn:'根据 Regulation S-P，券商的隐私通知必须包含下列哪些内容，除了哪一项？',
+    why:'把「可以向非关联方共享时需要退出权」误当成隐私通知不必写退出权。Reg S-P 的隐私通知必须写明：收集的信息类别、可能披露给的关联方与非关联方的类别、保密与安全政策、以及与某些非关联方共享时客户的退出权（opt-out）。不要求列出具体关联机构的名称，只要求写类别，所以 B 是不必包含的那项。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
