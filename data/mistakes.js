@@ -645,6 +645,12 @@ const SIE_MISTAKES = [
     stemCn:'一名客户想卖空 ABC 普通股，但不理解卖空的盈亏如何征税。你应该解释：',
     why:'把卖空盈亏当成了被动收入/被动亏损。卖空平仓的盈亏属于资本利得/损失，且税务局口径下一律视为短期（short-term），无论空头持仓维持多久、借入的股票在出借人手里持有多久，选 C。它不是被动收入（B）；不是全部按普通所得（A，短期资本利得虽按普通税率档，但性质是资本利得）；也不是长期（D）。',
     cleared:false },
+  { id:'M07-Q39', mock:7, date:'2026-12-28', q:'Q39', point:'C13-07', cause:'K',
+    mine:'D', answer:'B',
+    stem:'The Federal Reserve Board (FRB) is directly in charge of all of the following actions, EXCEPT:',
+    stemCn:'美国联邦储备委员会（FRB）直接负责下列所有动作，除了哪一项？',
+    why:'以为最低保证金要求不归 FRB 管而选了 D。Regulation T 的初始保证金比例正是 FRB 设定的（D 属于 FRB 职责）；公开市场操作（A）通过 FOMC 属于美联储体系；贴现率（C）由 FRB 设定。最优惠利率（prime rate，B）由各商业银行自行对最优客户设定，FRB 不直接设定，所以选 B。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
