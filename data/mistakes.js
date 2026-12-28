@@ -633,6 +633,12 @@ const SIE_MISTAKES = [
     stemCn:'你正在审阅 Adventurers 激进成长基金（Aggressive Growth Fund）的招募说明书。下列哪项陈述最不可能出现在这份招募说明书中？',
     why:'把「不保证实现目标」当成了不可能出现在该基金招募书里的话。其实所有共同基金招募书都有这条标准风险披露，任何类型都会写（B、C、D 都可能出现，C 的小盘股/经营历史短、D 的流动性差正是激进成长型的典型风险）。激进成长型的目标是最大资本增值，最不可能写的是「首要目标为当期收入、资本保值为次要目标」（A），那是收入型/平衡型的口径。',
     cleared:false },
+  { id:'M07-Q21', mock:7, date:'2026-12-28', q:'Q21', point:'C05-08', cause:'K',
+    mine:'A', answer:'B',
+    stem:'In connection with a private placement of securities, which document is typically provided to investors to disclose details of the offering?',
+    stemCn:'在进行证券私募配售时，通常向投资者提供哪份文件来披露此次发行的细节？',
+    why:'把私募的披露文件记成了市政债的官方说明书。私募（如 Regulation D 发行）不向 SEC 提交法定招股说明书，而是向投资者提供私募备忘录（Offering Memorandum / Private Placement Memorandum，PPM），选 B。A 官方说明书（Official Statement）是新发行市政证券用的；C 法定招股说明书（Statutory Prospectus）是 1933 年法下注册公开发行向 SEC 提交的；D 自由撰写招股说明书（Free Writing Prospectus）是已注册公开发行的补充营销/披露文件。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },

@@ -396,7 +396,8 @@ const SIE_CONTENT = {
             { h: '豁免交易：私募', items: [
                 '按这一笔交易的卖法免注册，同一只证券换个卖法可能就要注册。',
                 '私募的核心特征是卖给有能力自保的少数人，且不做公开劝募，所以不需要招股书那套公众保护。',
-                '私募发行的证券是受限证券，日后转售要另找通道。', ] },
+                '私募发行的证券是受限证券，日后转售要另找通道。',
+                '私募向投资者披露发行细节的文件叫私募备忘录（Offering Memorandum / Private Placement Memorandum，PPM）：不是法定招股说明书（statutory prospectus）——后者是 1933 年法下注册公开发行向 SEC 提交的；官方说明书（Official Statement）是新发行市政债的披露文件；自由撰写招股说明书（Free Writing Prospectus）是注册公开发行的补充营销/披露文件（M07-Q21 选了 Official Statement）。', ] },
             { h: '规章 D 的三条', items: [
                 '规章 D 是私募的安全港：符合条件就不必逐笔向委员会证明自己符合豁免。',
                 '504 条：十二个月内募集不超过一千万美元时可以豁免，不限制投资者资格，但证券仍是受限证券。',
@@ -414,11 +415,13 @@ const SIE_CONTENT = {
           exam: [
             '区分豁免证券与豁免交易，问某个情形属于哪一类。',
             '506(b) 与 506(c) 在劝募方式和投资者资格上的差别。',
-            '问哪一类证券本身就是豁免证券。', ],
+            '问哪一类证券本身就是豁免证券。',
+            '问私募配售向投资者披露发行细节的文件：私募备忘录 Offering Memorandum（M07-Q21 选了 Official Statement）。', ],
           traps: [
             '以为 506(c) 可以卖给非合格投资者，它放宽的是劝募方式，不是投资者资格。',
             '把豁免证券与豁免交易混为一谈，以为私募发行的证券本身永久免注册。',
-            '以为固定年金与变额年金的注册处理相同。', ] },
+            '以为固定年金与变额年金的注册处理相同。',
+            '把私募备忘录（Offering Memorandum）记成官方说明书（Official Statement，市政债用）或法定招股说明书（Statutory Prospectus，1933 法注册公开发行用）（M07-Q21 选了 Official Statement）。', ] },
         { id: 'C05-09', t: '受限证券转售', en: 'Resale of Restricted Securities', aka: ['Rule 144', 'Rule 144A', 'Restricted Stock', 'Control Securities', 'Affiliate'],
           what: [
             { h: '哪些证券是受限的', items: [
