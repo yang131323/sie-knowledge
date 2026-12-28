@@ -687,6 +687,12 @@ const SIE_MISTAKES = [
     stemCn:'下列哪一类投资者最不可能成为市政收益债（municipal revenue bonds）的合适买家？',
     why:'（平台标注：预试题；仍入台账。）把银行当成了最不可能买市政债的投资者。市政债的核心卖点是利息免联邦税，这对高税率个人、银行自营组合、保险公司与市政债券共同基金都有价值，它们都是常见买家；你选的银行（B）恰恰是市政债的大买家之一。真正不适合的是退休计划（Retirement plans，C）：传统 IRA、401(k) 等账户本身已经递延或免于缴税，免税优惠对它没有价值，却只能拿到较低的名义收益率，所以最不可能是合适买家。',
     cleared:false },
+  { id:'M07-Q77', mock:7, date:'2026-12-28', q:'Q77', point:'C13-01', cause:'K',
+    mine:'C', answer:'D',
+    stem:'A stock has a low beta compared to the overall market. How will its price movement typically compare to the market during rising and falling markets?',
+    stemCn:'一只股票的贝塔（Beta）低于整体市场。在市场上行和下行时，它的价格走势通常与市场相比如何？',
+    why:'把低贝塔的方向说反了。贝塔低于 1 表示与市场同向波动但幅度更小：市场上行时它涨得比市场少（underperforms the market when it is gaining），市场下跌时它跌得比市场少，因而相对抗跌（outperforms the market when it is losing），选 D。你选的 C「涨市跑赢、跌市跑输」描述的是高贝塔（aggressive）股票；A「涨跌都跑赢」也不是低贝塔的特征；B「涨跌都跑输」意味着只会跌不会抗跌，同样不对。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
