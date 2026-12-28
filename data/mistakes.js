@@ -663,6 +663,12 @@ const SIE_MISTAKES = [
     stemCn:'对个人美国投资者而言，投资市政债券（municipal bonds）最主要的一项税收优势是什么？',
     why:'把市政债的税收优势当成了「资本利得税率低」，其实市政债的免税只覆盖利息（tax-exempt interest，C），买卖价差仍是应税资本利得，而且没有任何资本利得优惠税率。B 投资税收抵免也不对；D 规避替代性最低税（AMT）也不对——部分私人活动债的利息反而要把 AMT 暴露算进去。市政债最核心的卖点就是利息免联邦税（本州债通常还免州与地方税）。',
     cleared:false },
+  { id:'M07-Q53', mock:7, date:'2026-12-28', q:'Q53', point:'C13-01', cause:'K',
+    mine:'B', answer:'A',
+    stem:'Which risk is regarded as specific to investors in collateralized mortgage obligations (CMOs), compared with investors in other typical fixed-income securities?',
+    stemCn:'与其他典型固定收益证券的投资者相比，哪一项风险被认为是抵押担保债券（collateralized mortgage obligations，CMOs）投资者特有的风险？',
+    why:'（平台标注：预试题；仍入台账。）把 CMO 的特有风险当成了信用风险。CMO 由住房抵押贷款打包分层而成，房贷借款人会提前再融资还款（利率下降时更集中），现金流时点不确定，因此提前还款风险（prepayment risk，A）是它区别于普通固定收益证券的关键特性（还有与之相对的 extension risk）。信用风险（B）、利率风险（C）、再投资风险（D）广泛存在于其他债券，不是 CMO 独有；机构 MBS 的信用风险通常还较低。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
