@@ -657,6 +657,12 @@ const SIE_MISTAKES = [
     stemCn:'当一种证券不必在美国证券交易委员会（SEC）注册、但仍须在州一级注册时，适用哪一种州（蓝天法）注册方式？',
     why:'又栽在三种州注册方式的对应关系上：题干说「不必向 SEC 注册、但仍要州注册」，属于没有联邦注册、由州审查核准的资格认定（Qualification，C）。你选的协调注册（Coordination，B）用于同时向 SEC 与各州注册、两条线同步走；通知备案/申报（Filing/Notification，A 与 D）用于已在联邦层面注册的成熟发行人向州备案，不是「免 SEC 注册」的情形。与 M06-Q60 一起记：Coordination=SEC+州同时，Qualification=只有州、无 SEC。',
     cleared:false },
+  { id:'M07-Q49', mock:7, date:'2026-12-28', q:'Q49', point:'C15-02', cause:'K',
+    mine:'A', answer:'C',
+    stem:'For an individual U.S. investor, what is the primary tax advantage associated with investing in municipal bonds?',
+    stemCn:'对个人美国投资者而言，投资市政债券（municipal bonds）最主要的一项税收优势是什么？',
+    why:'把市政债的税收优势当成了「资本利得税率低」，其实市政债的免税只覆盖利息（tax-exempt interest，C），买卖价差仍是应税资本利得，而且没有任何资本利得优惠税率。B 投资税收抵免也不对；D 规避替代性最低税（AMT）也不对——部分私人活动债的利息反而要把 AMT 暴露算进去。市政债最核心的卖点就是利息免联邦税（本州债通常还免州与地方税）。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
