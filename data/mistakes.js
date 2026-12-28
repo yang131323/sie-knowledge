@@ -639,6 +639,12 @@ const SIE_MISTAKES = [
     stemCn:'在进行证券私募配售时，通常向投资者提供哪份文件来披露此次发行的细节？',
     why:'把私募的披露文件记成了市政债的官方说明书。私募（如 Regulation D 发行）不向 SEC 提交法定招股说明书，而是向投资者提供私募备忘录（Offering Memorandum / Private Placement Memorandum，PPM），选 B。A 官方说明书（Official Statement）是新发行市政证券用的；C 法定招股说明书（Statutory Prospectus）是 1933 年法下注册公开发行向 SEC 提交的；D 自由撰写招股说明书（Free Writing Prospectus）是已注册公开发行的补充营销/披露文件。',
     cleared:false },
+  { id:'M07-Q27', mock:7, date:'2026-12-28', q:'Q27', point:'C12-09', cause:'K',
+    mine:'B', answer:'C',
+    stem:'A customer wants to execute a short sale of ABC common stock but does not understand how gains or losses from short sales are taxed. You should explain that',
+    stemCn:'一名客户想卖空 ABC 普通股，但不理解卖空的盈亏如何征税。你应该解释：',
+    why:'把卖空盈亏当成了被动收入/被动亏损。卖空平仓的盈亏属于资本利得/损失，且税务局口径下一律视为短期（short-term），无论空头持仓维持多久、借入的股票在出借人手里持有多久，选 C。它不是被动收入（B）；不是全部按普通所得（A，短期资本利得虽按普通税率档，但性质是资本利得）；也不是长期（D）。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
