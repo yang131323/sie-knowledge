@@ -496,9 +496,10 @@ h2 .stars{font-size:14px;letter-spacing:2px;margin-left:4px}
 .pt-switch{
   position:sticky;top:0;z-index:30;
   display:flex;align-items:center;gap:16px;min-height:46px;
-  margin:-12px -14px 18px;padding:7px 14px;
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
+  margin:-24px -26px 18px;padding:9px 26px;
+  background:var(--surface);
+  border-bottom:1px solid var(--line-2);
+  border-radius:11px 11px 0 0;
 }
 .ps-ch{display:flex;align-items:baseline;gap:7px;min-width:0;flex:0 1 auto;max-width:36%;}
 .ps-k{
@@ -540,7 +541,7 @@ h2 .stars{font-size:14px;letter-spacing:2px;margin-left:4px}
 
 /* 展开面板 */
 .ps-pop{
-  position:absolute;top:calc(100% + 6px);right:6px;width:min(400px,calc(100vw - 32px));
+  position:absolute;top:calc(100% + 6px);right:26px;width:min(400px,calc(100vw - 32px));
   max-height:min(62vh,520px);display:none;flex-direction:column;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;
   box-shadow:0 20px 44px -26px rgba(40,32,20,.5),0 2px 6px rgba(40,32,20,.05);
@@ -571,7 +572,7 @@ h2 .stars{font-size:14px;letter-spacing:2px;margin-left:4px}
 .ps-item .pill.err{background:transparent;border-color:transparent;color:var(--red);padding:0 2px}
 
 @media (max-width:760px){
-  .pt-switch{gap:8px;margin:-10px -12px 14px;padding:6px 12px;min-height:44px}
+  .pt-switch{gap:8px;margin:-20px -16px 16px;padding:7px 16px;min-height:44px;border-radius:11px 11px 0 0}
   .ps-ch{max-width:auto;gap:0}
   .ps-nm{display:none}
   .ps-ctl{gap:2px}

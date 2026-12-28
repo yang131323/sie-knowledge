@@ -719,30 +719,31 @@
     html += '<div class="crumb"><a href="#/">总览</a> / <a href="#/ch/' + ch.n + '">Ch' + ch.n + ' ' + esc(ch.name) + '</a> / ' + p.id + '</div>';
     html += '</div>';
 
-    /* 本章考点切换条：吸顶索引卡，随时跳到同章任意考点 */
-    html += '<div class="pt-switch">';
-    html += '<a class="ps-ch" href="#/ch/' + ch.n + '" title="返回 Ch' + ch.n + ' 章节页">' +
+    /* 本章考点切换条：嵌在知识卡顶部的章节索引，宽度随卡片，吸顶不超出正文 */
+    var sw = '';
+    sw += '<div class="pt-switch">';
+    sw += '<a class="ps-ch" href="#/ch/' + ch.n + '" title="返回 Ch' + ch.n + ' 章节页">' +
       '<span class="ps-k">Ch' + ch.n + '</span><span class="ps-nm">' + esc(ch.name) + '</span></a>';
-    html += '<div class="ps-ctl">';
-    html += '<button type="button" class="ps-pick" data-ps-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="展开本章考点列表">' +
+    sw += '<div class="ps-ctl">';
+    sw += '<button type="button" class="ps-pick" data-ps-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="展开本章考点列表">' +
       '<span class="ps-id">' + p.id + '</span><span class="ps-t">' + esc(p.t) + '</span>' +
       '<svg class="ps-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '</button>';
-    html += '<span class="ps-pos" aria-label="本章第 ' + (ci + 1) + ' 个，共 ' + ch.points.length + ' 个">' + (ci + 1) + ' / ' + ch.points.length + '</span>';
-    html += cPrev
+    sw += '<span class="ps-pos" aria-label="本章第 ' + (ci + 1) + ' 个，共 ' + ch.points.length + ' 个">' + (ci + 1) + ' / ' + ch.points.length + '</span>';
+    sw += cPrev
       ? '<a class="ps-arrow" href="#/p/' + cPrev + '" aria-label="本章上一个考点" title="本章上一个：' + cPrev + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
       : '<span class="ps-arrow off" aria-disabled="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="#B8B0A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-    html += cNext
+    sw += cNext
       ? '<a class="ps-arrow" href="#/p/' + cNext + '" aria-label="本章下一个考点" title="本章下一个：' + cNext + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
       : '<span class="ps-arrow off" aria-disabled="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="#B8B0A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-    html += '</div>';
-    html += '<div class="ps-pop" role="listbox" aria-label="本章考点">';
-    html += '<div class="ps-pop-h"><span>Ch' + ch.n + ' · 本章考点</span><span class="ps-pop-c">' + ch.points.length + ' 个</span></div>';
-    html += '<div class="ps-pop-list">';
+    sw += '</div>';
+    sw += '<div class="ps-pop" role="listbox" aria-label="本章考点">';
+    sw += '<div class="ps-pop-h"><span>Ch' + ch.n + ' · 本章考点</span><span class="ps-pop-c">' + ch.points.length + ' 个</span></div>';
+    sw += '<div class="ps-pop-list">';
     ch.points.forEach(function (x) {
       var xe = errCount(x.id);
       var cur = x.id === p.id;
-      html += '<a class="ps-item' + (cur ? ' on' : '') + '" role="option" aria-selected="' + (cur ? 'true' : 'false') + '" href="#/p/' + x.id + '">' +
+      sw += '<a class="ps-item' + (cur ? ' on' : '') + '" role="option" aria-selected="' + (cur ? 'true' : 'false') + '" href="#/p/' + x.id + '">' +
         '<span class="ps-dot"></span>' +
         '<span class="ps-i-id">' + x.id + '</span>' +
         '<span class="ps-i-t">' + esc(x.t) + '</span>' +
@@ -750,11 +751,11 @@
         (xe ? '<span class="pill err">错 ' + xe + '</span>' : '') +
         '</a>';
     });
-    html += '</div></div>';
-    html += '</div>';
+    sw += '</div></div>';
+    sw += '</div>';
 
     html += '<div class="point-wrap"><div>';
-    html += '<div class="tile card"><div class="id">' + p.id + ' · Ch' + ch.n + ' · 原书 p.' + ch.page + '</div>';
+    html += '<div class="tile card">' + sw + '<div class="id">' + p.id + ' · Ch' + ch.n + ' · 原书 p.' + ch.page + '</div>';
     html += '<h2>' + esc(p.t) + ' ' + starHtml(p.id) + '</h2>';
     if (p.en) html += '<div class="pt-en">' + esc(p.en) + (p.aka && p.aka.length ? ' · ' + esc(p.aka.slice(0, 3).join(' / ')) : '') + '</div>';
     html += pointBody(p, ch);
