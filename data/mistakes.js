@@ -669,6 +669,12 @@ const SIE_MISTAKES = [
     stemCn:'与其他典型固定收益证券的投资者相比，哪一项风险被认为是抵押担保债券（collateralized mortgage obligations，CMOs）投资者特有的风险？',
     why:'（平台标注：预试题；仍入台账。）把 CMO 的特有风险当成了信用风险。CMO 由住房抵押贷款打包分层而成，房贷借款人会提前再融资还款（利率下降时更集中），现金流时点不确定，因此提前还款风险（prepayment risk，A）是它区别于普通固定收益证券的关键特性（还有与之相对的 extension risk）。信用风险（B）、利率风险（C）、再投资风险（D）广泛存在于其他债券，不是 CMO 独有；机构 MBS 的信用风险通常还较低。',
     cleared:false },
+  { id:'M07-Q62', mock:7, date:'2026-12-28', q:'Q62', point:'C09-10', cause:'K',
+    mine:'C', answer:'B',
+    stem:'A 72-year-old grandfather wants to purchase an annuity that will provide income for both his 45-year-old son and his 15-year-old grandchild. Which annuity payout structure would MOST appropriately achieve his goal of covering both beneficiaries\' lifetimes?',
+    stemCn:'一位 72 岁的祖父想购买一份年金，为他 45 岁的儿子和 15 岁的孙子两人都提供收入。哪一种年金给付结构最能实现他「覆盖两位受益人终身」的目标？',
+    why:'把「单位退款（unit refund）」当成了能照顾两个人的结构。单位退款只保证至少付满已积累的单位价值，受领人身故时把剩余价值退给受益人，仍然只覆盖一个受领人的寿命；带 10 年确定期的纯终身年金只保证至少付 10 年，也不是覆盖第二个人终身。覆盖两人或多人寿命直到最后一位在世的只有联合与最后生存者终身年金（joint and last survivor life annuity，B）。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
