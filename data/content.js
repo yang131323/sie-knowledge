@@ -467,6 +467,7 @@ const SIE_CONTENT = {
                 '三大注册要求：券商、注册代表、证券本身，都必须在客户所在州注册。',
                 '州注册三种方式：通知备案（老牌公司最简）、与联邦注册协调（Coordination，首次公开发行常用，联邦与州同时报、进度衔接）、资格认定（Qualification，联邦豁免但州里要管的证券，由州审查核准）。',
                 '判别关键词：题干出现「同时向 SEC 和州注册 / concurrently / IPO」→ coordination；成熟发行人向州备案 → notification（filing）；州内发行等无联邦注册 → qualification。注意 filing 是通知备案的旧称，不是独立第四种（M06-Q60 选了 filing）。',
+                '另一组高频判别：题干说「does NOT have to be registered with the SEC, yet must still be registered at the state level / 免联邦注册但仍要州注册」→ qualification（资格认定），不是 coordination；coordination 必带「同时/SEC+州」两条线（M07-Q41 在免 SEC 注册题里错选了 coordination）。',
                 '示范规则由北美证券管理者协会起草，各州参照采用但可以有自己的差异；它只起草范本，不是执法机关。', ] },
             { h: '判断步骤', items: [
                 '第一步看发行人是否在本州，第二步看钱是否用在本州，第三步看买家是否全在本州，三步全过才叫州内发行。',
@@ -479,7 +480,8 @@ const SIE_CONTENT = {
             '以为州内发行永久免注册，实际上它免不了州注册，转售也受六个月限制。',
             '以为 80% 三项都要满足，实际是满足其中一项即可。',
             '把北美证券管理者协会当成执法机关，它只起草示范规则。',
-            '把 coordination 与 notification/filing 记混（M06-Q60 选了 filing）：与 SEC 同步注册的是 coordination。', ] },
+            '把 coordination 与 notification/filing 记混（M06-Q60 选了 filing）：与 SEC 同步注册的是 coordination。',
+            '把 qualification 与 coordination 记混（M07-Q41 选了 coordination）：免 SEC 注册、只做州注册的是 qualification，coordination 一定是 SEC 与州同时注册。', ] },
         { id: 'C05-11', t: '过户代理与登记机构', en: 'Transfer Agent and Registrar', aka: ['Transfer Agent', 'Registrar'],
           what: [
             { h: '过户代理', items: [

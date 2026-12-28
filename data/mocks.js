@@ -83,7 +83,7 @@ const SIE_MOCKS = [
   },
   {
     n: 7, date: '2026-12-28', finished: true,
-    total: 75, answered: 75, correct: 64, wrong: 11, recorded: 6, unattempted: 0,
+    total: 75, answered: 75, correct: 64, wrong: 11, recorded: 7, unattempted: 0,
     pct: 85, seconds: 4842,
     note: '85%，64 对 11 错，用时 80:42（约 65 秒/题，比 Mock 6 再快近 5 分钟，刷新最快纪录）。及格线 70% 约 53 题，本次超出 11 题，连续四次通过。64/75=85.3%，与平台 85% 一致。板块合计 72 对 / 85，比头部 64 多 8，差额是答对的预试题（平台提示已排除 10 道不计分预试题）。板块：产品 81%（30/37）、交易 92%（22/24，大幅回升）、资本市场 80%（12/15）、监管 89%（8/9）——四个板块首次全部 ≥80%。',
     sections: [
