@@ -621,6 +621,12 @@ const SIE_MISTAKES = [
     stemCn:'TUVV 公司的董事会已宣布向在册股东派发每股 0.40 美元的现金股息。关于公司未来的股息支付，可以得出什么结论？',
     why:'把本次宣告的 $0.40 当成了以后也会照付的固定金额。普通股股息由董事会每次自行决定，不是合同义务，可以增加、减少甚至完全停发，因此未来股息不获保证（A），也没有任何最低金额下限。B 错在假定一定会付；C 错在锁定金额；D 错在虚构下限。',
     cleared:false },
+  { id:'M07-Q08', mock:7, date:'2026-12-28', q:'Q8', point:'C15-01', cause:'K',
+    mine:'B', answer:'C',
+    stem:'After offsetting capital gains with capital losses, an investor ends up with a $5,000 short-term capital gain and a $7,000 long-term capital gain. How are these gains taxed?',
+    stemCn:'用资本损失抵消资本利得后，一名投资者剩下 5,000 美元的短期资本利得和 7,000 美元的长期资本利得。这两笔利得如何征税？',
+    why:'把短期利得也套上了 20% 的统一税率。短期资本利得（持有 ≤1 年）按投资者普通所得税率（ordinary income tax rate）征税；长期资本利得（持有 >1 年）才有优惠税率，分 0%、15%、20% 三档，20% 是最高档不是统一税率。所以 $5,000 短期按普通所得税率、$7,000 长期按最高 20% 的优惠税率，选 C。A 漏了长期优惠；B 把两者都按 20%；D 把两者对调了。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
