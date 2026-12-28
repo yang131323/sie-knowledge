@@ -199,6 +199,50 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;backgrou
 .mini-btn:hover{border-color:var(--ink)}
 .mini-btn.done{background:var(--green-soft);border-color:#C9DCD2;color:var(--green)}
 
+/* ---------- 真题块 ---------- */
+/* ---------- 真题块：一卡 = 一个知识点 + 若干道考它的题 ---------- */
+.mk-card.rq-card{padding:0;overflow:hidden}
+.rq-foot{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  padding:11px 18px;background:#FBF8F1;border-top:1px solid var(--line-2);
+}
+.rq-foot .rq-pill{
+  text-decoration:none;font-family:var(--mono);font-size:11.5px;
+  color:var(--ink-2);background:#fff;border-color:#E3DACA;
+}
+.rq-foot .rq-pill:hover{border-color:var(--blue);color:var(--blue);background:#EAF0F6}
+.rq-grp-n{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;margin-right:6px;white-space:nowrap}
+.rq-sec{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+
+.rq-list{padding:2px 0}
+.rq-row{display:flex;align-items:flex-start;gap:12px;padding:11px 18px}
+.rq-row + .rq-row{border-top:1px dashed var(--line-2)}
+.rq-no{font-family:var(--mono);font-size:11px;color:var(--muted);flex:0 0 44px;padding-top:2px}
+.rq-body{flex:1;min-width:0}
+.rq-t{font-size:14px;line-height:1.6;color:var(--ink)}
+.rq-note{display:block;margin-top:5px;font-size:11.5px;color:#8A6A2F;background:var(--amber-soft);border-radius:5px;padding:4px 8px;line-height:1.5}
+.rq-sec-inline{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+.rq-row.rq-hit{background:#EAF0F6;box-shadow:inset 0 0 0 2px var(--blue);transition:background .3s ease,box-shadow .3s ease}
+
+/* 从真题块跳考点时的返回条 */
+.rq-backbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:14px;padding:9px 14px;
+  background:#EAF0F6;border:1px solid #CBDDEA;border-radius:9px;
+}
+.rq-backbar a{
+  font-family:var(--mono);font-size:12px;color:var(--blue);
+  text-decoration:none;border-bottom:1px dashed rgba(36,92,138,.45);
+}
+.rq-backbar a:hover{border-bottom-style:solid}
+.rq-backhint{font-size:11.5px;color:var(--muted)}
+.rq-backrow{margin-top:14px}
+/* 后退回来时把原来那道题亮一下 */
+.mk-card.rq-hit{
+  box-shadow:0 0 0 2px var(--blue), 0 6px 18px rgba(36,92,138,.14);
+  transition:box-shadow .3s ease;
+}
+
 /* ---------- review ---------- */
 .rev-stage{max-width:760px;margin:0 auto}
 .rev-bar{display:flex;align-items:center;gap:12px;font-size:11.5px;font-family:var(--mono);color:var(--muted);margin-bottom:14px}

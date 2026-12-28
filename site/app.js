@@ -8,6 +8,7 @@
   var DEMO = new URLSearchParams(location.search).get('demo') === '1';
   var MOCKS = (window.SIE_MOCKS || []).slice();
   var MISTAKES = (DEMO && window.SIE_DEMO) ? window.SIE_DEMO.mistakes.slice() : (window.SIE_MISTAKES || []).slice();
+  var REALQ = (window.SIE_REALQ || []).slice();
 
   var CAUSE = {
     K: ['概念混淆', 'var(--red)'], M: ['记忆缺失', 'var(--amber)'], C: ['计算失误', '#7A5AA0'],
@@ -299,6 +300,7 @@
     html += navLink('#/', '总览', '◧', null, r.parts.length === 0);
     html += navLink('#/review', '强化队列', '↻', due, r.parts[0] === 'review');
     html += navLink('#/mistakes', '错题本', '✕', errTotal, r.parts[0] === 'mistakes');
+    html += navLink('#/realq', '真题块', '◉', REALQ.length, r.parts[0] === 'realq');
     html += navLink('#/graph', '关联图', '⌗', null, r.parts[0] === 'graph');
     html += navLink('#/nexus', '关系图', '◈', null, r.parts[0] === 'nexus');
     html += navLink('#/terms', '专有名词表', '¶', null, r.parts[0] === 'terms');
@@ -696,7 +698,7 @@
     return h + '</div>';
   }
 
-  function viewPoint(id) {
+  function viewPoint(id, back, bl) {
     var rec = pointIndex[id];
     if (!rec) return viewDashboard();
     var p = rec.p, ch = rec.ch;
@@ -715,8 +717,17 @@
         x.id + ' · ' + esc(x.t) + (xe ? ' · 错 ' + xe : '') + '</option>';
     }).join('');
 
+    var backBar = back
+      ? '<div class="rq-backbar"><a href="' + esc(back) + '">← ' + esc(bl || '返回真题块') + '</a>' +
+        '<span class="rq-backhint">返回后筛选与位置都保留</span></div>'
+      : '';
+    var qSuffix = back
+      ? '?back=' + encodeURIComponent(back) + '&bl=' + encodeURIComponent(bl || '')
+      : '';
+
     var html = '<div class="page-head">';
     html += '<div class="crumb"><a href="#/">总览</a> / <a href="#/ch/' + ch.n + '">Ch' + ch.n + ' ' + esc(ch.name) + '</a> / ' + p.id + '</div>';
+    html += backBar;
     html += '</div>';
 
     /* 本章考点切换条：嵌在知识卡顶部的章节索引，宽度随卡片，吸顶不超出正文 */
@@ -731,10 +742,10 @@
       '</button>';
     sw += '<span class="ps-pos" aria-label="本章第 ' + (ci + 1) + ' 个，共 ' + ch.points.length + ' 个">' + (ci + 1) + ' / ' + ch.points.length + '</span>';
     sw += cPrev
-      ? '<a class="ps-arrow" href="#/p/' + cPrev + '" aria-label="本章上一个考点" title="本章上一个：' + cPrev + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      ? '<a class="ps-arrow" href="#/p/' + cPrev + qSuffix + '" aria-label="本章上一个考点" title="本章上一个：' + cPrev + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
       : '<span class="ps-arrow off" aria-disabled="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="#B8B0A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     sw += cNext
-      ? '<a class="ps-arrow" href="#/p/' + cNext + '" aria-label="本章下一个考点" title="本章下一个：' + cNext + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      ? '<a class="ps-arrow" href="#/p/' + cNext + qSuffix + '" aria-label="本章下一个考点" title="本章下一个：' + cNext + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
       : '<span class="ps-arrow off" aria-disabled="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="#B8B0A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     sw += '</div>';
     sw += '<div class="ps-pop" role="listbox" aria-label="本章考点">';
@@ -743,7 +754,7 @@
     ch.points.forEach(function (x) {
       var xe = errCount(x.id);
       var cur = x.id === p.id;
-      sw += '<a class="ps-item' + (cur ? ' on' : '') + '" role="option" aria-selected="' + (cur ? 'true' : 'false') + '" href="#/p/' + x.id + '">' +
+      sw += '<a class="ps-item' + (cur ? ' on' : '') + '" role="option" aria-selected="' + (cur ? 'true' : 'false') + '" href="#/p/' + x.id + qSuffix + '">' +
         '<span class="ps-dot"></span>' +
         '<span class="ps-i-id">' + x.id + '</span>' +
         '<span class="ps-i-t">' + esc(x.t) + '</span>' +
@@ -762,7 +773,7 @@
     html += relatedBlock(p.id);
     html += '<div class="acts nav-acts">';
     html += prev
-      ? '<a class="btn navside prev" href="#/p/' + prev.id + '" title="' + esc(prev.t) + '">← 上一个</a>'
+      ? '<a class="btn navside prev" href="#/p/' + prev.id + qSuffix + '" title="' + esc(prev.t) + '">← 上一个</a>'
       : '<span class="btn navside prev nav-off" aria-disabled="true">← 上一个</span>';
     html += '<div class="grades">';
     html += '<button class="btn g0" data-grade="0" data-id="' + p.id + '">忘了<span class="rev-key">1</span></button>';
@@ -770,9 +781,11 @@
     html += '<button class="btn g2" data-grade="2" data-id="' + p.id + '">记住了<span class="rev-key">3</span></button>';
     html += '</div>';
     html += next
-      ? '<a class="btn navside next" href="#/p/' + next.id + '" title="' + esc(next.t) + '">下一个 →</a>'
+      ? '<a class="btn navside next" href="#/p/' + next.id + qSuffix + '" title="' + esc(next.t) + '">下一个 →</a>'
       : '<span class="btn navside next nav-off" aria-disabled="true">下一个 →</span>';
-    html += '</div></div></div>';
+    html += '</div>';
+    if (back) html += '<div class="rq-backrow"><a class="mini-btn" href="' + esc(back) + '">← ' + esc(bl || '返回真题块') + '</a></div>';
+    html += '</div></div>';
 
     html += '<div class="side">';
     html += '<div class="tile"><h3>关联错题 · ' + mks.length + '</h3>';
@@ -1175,6 +1188,114 @@
     return html;
   }
 
+  /* ---------------- 真题块 ---------------- */
+  function realqSecs() {
+    var out = [];
+    REALQ.forEach(function (q) { if (out.indexOf(q.sec) < 0) out.push(q.sec); });
+    return out;
+  }
+  /* 一条真题可能对应多个考点：优先取 points 数组，兼容老的单个 point */
+  function realqPoints(q) {
+    var ids = (q.points && q.points.length) ? q.points.slice() : (q.point ? [q.point] : []);
+    return ids;
+  }
+  function realqQs(sec) {
+    var p = [];
+    if (sec) p.push('sec=' + encodeURIComponent(sec));
+    return p;
+  }
+  function viewRealq(secFilter) {
+    var list = REALQ.slice();
+    if (secFilter) list = list.filter(function (q) { return q.sec === secFilter; });
+    var noPoint = REALQ.filter(function (q) { return !realqPoints(q).length; }).length;
+
+    var html = '<div class="page-head"><div class="crumb"><a href="#/">总览</a> / 真题块</div>' +
+      '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">' +
+      '<div><h1 class="page-title">真题块</h1><div class="page-sub">' + REALQ.length +
+      ' 道回忆版真题 → 考点归位 · 只给题眼与考点，不复述选项</div></div>' +
+      '<a class="btn" href="#/mistakes">错题本 →</a></div></div>';
+
+    if (!REALQ.length) {
+      html += '<div class="tile" style="padding:34px 30px"><div class="note">还没有真题数据：把同学回忆的真题发我，我按考点编号录入 <code>data/realq.js</code>。</div></div>';
+      return html;
+    }
+
+    html += '<div class="note" style="margin-bottom:14px">来源：同学回忆版真题整理（飞书 docx）。这里只保留「这道题考哪」——题眼一句话 + 对应考点，题干与选项不复述。<code>注：</code> 标记的是官方口径与教材不一致的地方，考试按教材答。' +
+      (noPoint ? ' 另有 ' + noPoint + ' 条没能对上考点。' : '') + '</div>';
+
+    html += '<div class="filters">';
+    html += chip('全部主题', '#/realq', !secFilter);
+    realqSecs().forEach(function (s) {
+      var n = REALQ.filter(function (q) { return q.sec === s; }).length;
+      html += chip(esc(s) + '<span class="c">' + n + '</span>', '#/realq' + (realqQs(s).length ? '?' + realqQs(s).join('&') : ''), secFilter === s);
+    });
+    html += '</div>';
+
+    var selfUrl = '#/realq' + (secFilter ? '?' + realqQs(secFilter).join('&') : '');
+
+    html += '<div class="tile">';
+    if (!list.length) html += '<div class="mk-card"><div class="note">这个主题下没有题。</div></div>';
+
+    /* 考点完全相同的题合并成一张卡：题一一列，考点标签共用（子集关系不算相同，不合并） */
+    var groups = [], byKey = {};
+    list.forEach(function (q) {
+      var ids = realqPoints(q);
+      var key = ids.length ? ids.slice().sort().join('|') : '_none';
+      if (!byKey[key]) { byKey[key] = { ids: ids, items: [] }; groups.push(byKey[key]); }
+      byKey[key].items.push(q);
+    });
+
+    groups.forEach(function (g) {
+      var ids = g.ids, first = g.items[0].id;
+      var secs = {};
+      g.items.forEach(function (q) { secs[q.sec] = 1; });
+      var mixedSec = Object.keys(secs).length > 1;
+      var backUrl = selfUrl + (selfUrl.indexOf('?') > 0 ? '&' : '?') + 'focus=' + first;
+      var blText = '返回真题块 · ' + first;
+
+      html += '<div class="mk-card rq-card rq-grp' + (g.items.length > 1 ? ' merged' : '') + '">';
+
+      /* 先题后考点：题行在上，考点标签收在卡尾 */
+      html += '<div class="rq-list">';
+      g.items.forEach(function (q) {
+        html += '<div class="rq-row" id="rq-' + esc(q.id) + '">' +
+          '<span class="rq-no">' + esc(q.id) + '</span>' +
+          '<div class="rq-body">' +
+            '<div class="rq-t">' + esc(q.ask) + '</div>' +
+            (q.note ? '<div class="rq-note">注：' + esc(q.note) + '</div>' : '') +
+            (mixedSec ? '<div class="rq-sec-inline">' + esc(q.sec) + '</div>' : '') +
+          '</div>' +
+          '</div>';
+      });
+      html += '</div>';
+
+      /* 卡尾：考点标签（点哪个进哪个）+ 题数 + 主题 */
+      html += '<div class="rq-foot">';
+      if (ids.length) {
+        ids.forEach(function (pid) {
+          var rec = pointIndex[pid];
+          if (!rec) {
+            html += '<span class="pill">' + esc(pid) + '（未收录）</span>';
+            return;
+          }
+          var goHref = '#/p/' + pid + '?back=' + encodeURIComponent(backUrl) + '&bl=' + encodeURIComponent(blText);
+          var goData = ' data-rq-go data-rq-point="' + esc(pid) + '" data-rq-back="' + esc(backUrl) + '" data-rq-bl="' + esc(blText) + '"';
+          html += '<a class="pill ghost rq-pill" href="' + goHref + '"' + goData + ' title="Ch' + rec.ch.n + ' · p.' + rec.ch.page + '">' +
+            pid + ' ' + esc(rec.p.t) + '</a>';
+        });
+      } else {
+        html += '<span class="pill">考点未映射</span>';
+      }
+      html += '<span class="rq-grp-n">' + g.items.length + ' 道</span>';
+      if (!mixedSec) html += '<span class="rq-sec">' + esc(g.items[0].sec) + '</span>';
+      html += '</div>';
+
+      html += '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
   /* ---------------- render ---------------- */
   function mkLine(mk) {
     var rec = '已录错题 <b>' + (mk.recorded || 0) + '</b> 道';
@@ -1195,8 +1316,9 @@
 
     if (!p0) html += viewDashboard();
     else if (p0 === 'ch') html += viewChapter(Number(r.parts[1]));
-    else if (p0 === 'p') html += viewPoint(r.parts[1]);
+    else if (p0 === 'p') html += viewPoint(r.parts[1], r.params.get('back'), r.params.get('bl'));
     else if (p0 === 'mistakes') html += viewMistakes(Number(r.params.get('ch')) || null, r.params.get('cause'), r.params.get('open') === '1');
+    else if (p0 === 'realq') html += viewRealq(r.params.get('sec'));
     else if (p0 === 'graph') html += window.SIE_GRAPH ? window.SIE_GRAPH.view() : '<div class="note">图形模块未加载</div>';
     else if (p0 === 'review') {
       if (r.parts[1] === 'play') { if (!session) ensureSession(r.params.get('mode') || 'due'); html += viewPlay(); }
@@ -1233,6 +1355,17 @@
     }
     if (p0 !== 'review' || r.parts[1] !== 'play') window.scrollTo(0, 0);
 
+    /* 从考点返回真题块：定位到原来那道题 */
+    if (p0 === 'realq') {
+      var foc = r.params.get('focus');
+      var hit = foc ? document.getElementById('rq-' + foc) : null;
+      if (hit) {
+        hit.classList.add('rq-hit');
+        hit.scrollIntoView({ block: 'center' });
+        setTimeout(function () { hit.classList.remove('rq-hit'); }, 2400);
+      }
+    }
+
     /* 窄屏：把当前所在的导航胶囊滚到可见位置 */
     if (window.innerWidth <= 760) {
       ['.nav a.on', '.ch-item.on'].forEach(function (sel) {
@@ -1253,6 +1386,22 @@
     if (k === 'back') history.back();
     else if (k === 'forward') history.forward();
     else if (k === 'reset' && window.SIE_NEXUS) window.SIE_NEXUS.init();
+  });
+
+  /* 真题块 → 考点：往历史里压一条带着 focus 的真题块地址，
+     这样浏览器后退也能精确落回原来那道题 */
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-rq-go]');
+    if (!go) return;
+    var point = go.getAttribute('data-rq-point');
+    var back = go.getAttribute('data-rq-back');
+    if (!point || !back) return;
+    /* 先在历史里压一条「带着 focus 的真题块地址」，后退才能落回这道题 */
+    try { history.pushState(null, '', back); } catch (_) {}
+    e.preventDefault();
+    location.hash = '#/p/' + point +
+      '?back=' + encodeURIComponent(back) +
+      '&bl=' + encodeURIComponent(go.getAttribute('data-rq-bl') || '返回真题块');
   });
 
   function closePS() {

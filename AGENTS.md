@@ -20,6 +20,7 @@
 | `data/terms.js` | 通用金融名词 122 条（跨章生效） |
 | `data/refs.js` | 机构 14 / 法规 34 / 产品 14 / 参与角色 21 |
 | `data/links.js` | 考点之间的跨章关联边 |
+| `data/realq.js` | 真题块 130 条，轻量结构 `{ id, sec, points, ask, note? }`：`points` 是考点 id 数组（主考点在前，一题可挂 1–3 个）；只存题眼与考点，题干/选项/解析不入库；`note` 记官方口径与教材不一致处 |
 | `scripts/check.cjs` | 结构校验（章号、考点编号连续、id 唯一、错题引用存在） |
 | `scripts/build.cjs` | 生成 `01-错题台账.md`、`02-薄弱图谱.md`，并刷新 `site/index.html` 的 `?v=` 版本戳 |
 | `scripts/serve.py` | 本地 no-store 静态服务，端口 8765 |
@@ -85,9 +86,11 @@ Mock 对象：`{ n, date, finished, total, answered, correct, wrong, recorded, p
 
 ## 站点关键机制（接手前必须知道）
 
-- **路由**：hash 路由，`#/`、`#/ch/:n`、`#/p/:id`、`#/mistakes`、`#/review`、`#/review/play`、`#/terms`、`#/graph`、`#/nexus`、`#/agencies`、`#/laws`、`#/search/:q`
+- **路由**：hash 路由，`#/`、`#/ch/:n`、`#/p/:id`、`#/mistakes`、`#/realq?sec=&focus=`、`#/review`、`#/review/play`、`#/terms`、`#/graph`、`#/nexus`、`#/agencies`、`#/laws`、`#/search/:q`
 - **复习队列是「轮次制」**：一轮 = 全部考点各过一遍，顺序按「没学过 > 错过题 > 星级低 > 高分值章节」，存在 `sie.round.v1`；走完一轮才重排
 - **评分即前进**：考点卡与复习卡点评分后自动进入下一张并回到顶部
+- **真题块结构**：考点集合完全相同的题合并成一张卡（`points` 排序后比较，子集不算相同、不合并）——130 题归成 100 卡，其中 19 张合并卡装了 49 题。先题后考点：卡身 `.rq-list` 逐行列出题（每行 `id="rq-<RQid>"`，mono 题号 + 题眼 + 可选 `note`，行间虚线），卡尾浅底色条 `.rq-foot` 放考点 pill（点哪个进哪个）+ 题数 + 主题。题干、选项、解析不入库，要点一律回考点卡看，避免两处重复维护
+- **真题块 ⇄ 考点往返**：真题卡带 `id="rq-<RQid>"`；点「去强化这个考点」会把返回地址写进 `#/p/:id?back=<encoded>&bl=<返回条文字>`，考点页顶部有返回条、底部有返回按钮，本章上下题与下拉列表也会带着 back 继续传；回真题块时 `focus=<RQid>` 让原题滚到视口中央并闪一下高亮，`ao=1` 还原解析展开状态；点击时先 `history.pushState` 压一条「带 focus 的真题块地址」，所以浏览器后退也能精确落回那道题（不是回到顶部）。
 - **导航**：按书本顺序（`FLAT` 数组），首尾位置按钮显示为禁用态
 - **星级**：错≥2 → ★1；错 1 → ★2；蒙对或自评模糊 → ★3；无错但复习过 → ★4
 - **术语标注**：`markTerms` 按「本章 glossary + 全库并集 + 机构法规 + 通用名词」最长匹配，每行首次出现补英文
