@@ -627,6 +627,12 @@ const SIE_MISTAKES = [
     stemCn:'用资本损失抵消资本利得后，一名投资者剩下 5,000 美元的短期资本利得和 7,000 美元的长期资本利得。这两笔利得如何征税？',
     why:'把短期利得也套上了 20% 的统一税率。短期资本利得（持有 ≤1 年）按投资者普通所得税率（ordinary income tax rate）征税；长期资本利得（持有 >1 年）才有优惠税率，分 0%、15%、20% 三档，20% 是最高档不是统一税率。所以 $5,000 短期按普通所得税率、$7,000 长期按最高 20% 的优惠税率，选 C。A 漏了长期优惠；B 把两者都按 20%；D 把两者对调了。',
     cleared:false },
+  { id:'M07-Q16', mock:7, date:'2026-12-28', q:'Q16', point:'C09-07', cause:'K',
+    mine:'B', answer:'A',
+    stem:'You are reviewing the prospectus for the Adventurers Aggressive Growth Fund. Which of the following statements is the one you would be least likely to find in that prospectus?',
+    stemCn:'你正在审阅 Adventurers 激进成长基金（Aggressive Growth Fund）的招募说明书。下列哪项陈述最不可能出现在这份招募说明书中？',
+    why:'把「不保证实现目标」当成了不可能出现在该基金招募书里的话。其实所有共同基金招募书都有这条标准风险披露，任何类型都会写（B、C、D 都可能出现，C 的小盘股/经营历史短、D 的流动性差正是激进成长型的典型风险）。激进成长型的目标是最大资本增值，最不可能写的是「首要目标为当期收入、资本保值为次要目标」（A），那是收入型/平衡型的口径。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
