@@ -681,6 +681,12 @@ const SIE_MISTAKES = [
     stemCn:'一名注册代表（registered representative，RR）安排带一位客户去看体育赛事，每张门票 85 美元。比赛当天 RR 发现自己去不了，问主管该怎么办。主管最应当建议哪种做法？',
     why:'把业务招待（business entertainment）与礼品（gift）的边界记反了。两张票共 170 美元，只要由本券商注册人员陪同客户使用，就属于正常的业务招待，不计入每年 100 美元的礼品上限；RR 去不了，由本券商另一位注册代表/关联人员陪同客户出席（C），招待性质不变。若让客户退票（B，你选的），活动直接取消；若让客户带亲友去（A），没有券商人员陪同就变成给客户的礼品，按总额 170 美元计已超过 100 美元上限；让客户按面值把票钱付给你（D）等于把票转卖给客户，也不是处理公司招待支出的方式。',
     cleared:false },
+  { id:'M07-Q76', mock:7, date:'2026-12-28', q:'Q76', point:'C08-07', cause:'K',
+    mine:'B', answer:'C',
+    stem:'Which of the following investors is LEAST likely to be an appropriate buyer of municipal revenue bonds?',
+    stemCn:'下列哪一类投资者最不可能成为市政收益债（municipal revenue bonds）的合适买家？',
+    why:'（平台标注：预试题；仍入台账。）把银行当成了最不可能买市政债的投资者。市政债的核心卖点是利息免联邦税，这对高税率个人、银行自营组合、保险公司与市政债券共同基金都有价值，它们都是常见买家；你选的银行（B）恰恰是市政债的大买家之一。真正不适合的是退休计划（Retirement plans，C）：传统 IRA、401(k) 等账户本身已经递延或免于缴税，免税优惠对它没有价值，却只能拿到较低的名义收益率，所以最不可能是合适买家。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
