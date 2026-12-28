@@ -675,6 +675,12 @@ const SIE_MISTAKES = [
     stemCn:'一位 72 岁的祖父想购买一份年金，为他 45 岁的儿子和 15 岁的孙子两人都提供收入。哪一种年金给付结构最能实现他「覆盖两位受益人终身」的目标？',
     why:'把「单位退款（unit refund）」当成了能照顾两个人的结构。单位退款只保证至少付满已积累的单位价值，受领人身故时把剩余价值退给受益人，仍然只覆盖一个受领人的寿命；带 10 年确定期的纯终身年金只保证至少付 10 年，也不是覆盖第二个人终身。覆盖两人或多人寿命直到最后一位在世的只有联合与最后生存者终身年金（joint and last survivor life annuity，B）。',
     cleared:false },
+  { id:'M07-Q67', mock:7, date:'2026-12-28', q:'Q67', point:'C09-11', cause:'K',
+    mine:'B', answer:'C',
+    stem:'A registered representative has arranged to take a customer to a sporting event, and each ticket costs $85. On the day of the game, the RR discovers they can no longer go and asks the principal what to do. Which course of action should the principal MOST appropriately suggest?',
+    stemCn:'一名注册代表（registered representative，RR）安排带一位客户去看体育赛事，每张门票 85 美元。比赛当天 RR 发现自己去不了，问主管该怎么办。主管最应当建议哪种做法？',
+    why:'把业务招待（business entertainment）与礼品（gift）的边界记反了。两张票共 170 美元，只要由本券商注册人员陪同客户使用，就属于正常的业务招待，不计入每年 100 美元的礼品上限；RR 去不了，由本券商另一位注册代表/关联人员陪同客户出席（C），招待性质不变。若让客户退票（B，你选的），活动直接取消；若让客户带亲友去（A），没有券商人员陪同就变成给客户的礼品，按总额 170 美元计已超过 100 美元上限；让客户按面值把票钱付给你（D）等于把票转卖给客户，也不是处理公司招待支出的方式。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
