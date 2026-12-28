@@ -615,6 +615,12 @@ const SIE_MISTAKES = [
     stemCn:'一名客户以每股 35 美元买入 100 股 ABC，同时以 3 美元权利金买入 1 份 ABC 1 月 35 看跌期权。到期时股价为多少时，这个组合头寸处于平衡点？',
     why:'把保护性看跌的平衡点算成了行权价减权利金（35−3=32），那是单独买看跌的平衡点。持股加买看跌的平衡点 = 股票买入价 + 付出的权利金 = 35+3 = $38；$32 是保护生效后锁定最大亏损的情况，不是组合的平衡点。',
     cleared:false },
+  { id:'M07-Q05', mock:7, date:'2026-12-28', q:'Q5', point:'C06-01', cause:'K',
+    mine:'C', answer:'A',
+    stem:'TUVV Corp.\'s board of directors has announced a cash dividend of $0.40 per share to shareholders of record. What can be said about the company\'s future dividend payments?',
+    stemCn:'TUVV 公司的董事会已宣布向在册股东派发每股 0.40 美元的现金股息。关于公司未来的股息支付，可以得出什么结论？',
+    why:'把本次宣告的 $0.40 当成了以后也会照付的固定金额。普通股股息由董事会每次自行决定，不是合同义务，可以增加、减少甚至完全停发，因此未来股息不获保证（A），也没有任何最低金额下限。B 错在假定一定会付；C 错在锁定金额；D 错在虚构下限。',
+    cleared:false },
   // 示例（取消注释以查看效果）：
   // { id:'M01-Q12', mock:1, date:'2026-12-08', q:'Q12', point:'C07-04', cause:'C',
   //   mine:'B', answer:'D', stem:'A bond with 6% coupon purchased at 95…', why:'把 current yield 当成了 YTM 计算', cleared:false },
