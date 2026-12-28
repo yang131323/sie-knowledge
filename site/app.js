@@ -706,9 +706,32 @@
     var nextId = (fi >= 0 && fi < FLAT.length - 1) ? FLAT[fi + 1] : null;
     var prev = prevId ? pointIndex[prevId].p : null, next = nextId ? pointIndex[nextId].p : null;
 
+    var ci = ch.points.indexOf(p);
+    var cPrev = ci > 0 ? ch.points[ci - 1].id : null;
+    var cNext = (ci >= 0 && ci < ch.points.length - 1) ? ch.points[ci + 1].id : null;
+    var psOpts = ch.points.map(function (x) {
+      var xe = errCount(x.id);
+      return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' +
+        x.id + ' · ' + esc(x.t) + (xe ? ' · 错 ' + xe : '') + '</option>';
+    }).join('');
+
     var html = '<div class="page-head">';
     html += '<div class="crumb"><a href="#/">总览</a> / <a href="#/ch/' + ch.n + '">Ch' + ch.n + ' ' + esc(ch.name) + '</a> / ' + p.id + '</div>';
     html += '</div>';
+
+    /* 本章考点切换条：吸顶，随时可跳到同章任意考点 */
+    html += '<div class="pt-switch">';
+    html += '<a class="ps-ch" href="#/ch/' + ch.n + '" title="返回 Ch' + ch.n + ' 章节页"><b>Ch' + ch.n + '</b><span>' + esc(ch.name) + '</span></a>';
+    html += '<div class="ps-ctl">';
+    html += '<select id="pt-switch-sel" aria-label="切换本章考点">' + psOpts + '</select>';
+    html += '<span class="ps-pos">' + (ci + 1) + ' / ' + ch.points.length + '</span>';
+    html += cPrev
+      ? '<a class="ps-arrow" href="#/p/' + cPrev + '" aria-label="本章上一个考点" title="本章上一个：' + cPrev + '">←</a>'
+      : '<span class="ps-arrow off" aria-disabled="true">←</span>';
+    html += cNext
+      ? '<a class="ps-arrow" href="#/p/' + cNext + '" aria-label="本章下一个考点" title="本章下一个：' + cNext + '">→</a>'
+      : '<span class="ps-arrow off" aria-disabled="true">→</span>';
+    html += '</div></div>';
 
     html += '<div class="point-wrap"><div>';
     html += '<div class="tile card"><div class="id">' + p.id + ' · Ch' + ch.n + ' · 原书 p.' + ch.page + '</div>';
@@ -1221,6 +1244,10 @@
   document.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'imp-file' && e.target.files && e.target.files[0]) {
       importProgress(e.target.files[0]);
+    }
+    if (e.target && e.target.id === 'pt-switch-sel' && e.target.value) {
+      var pid = e.target.value;
+      if (location.hash !== '#/p/' + pid) location.hash = '#/p/' + pid;
     }
   });
 
