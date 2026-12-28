@@ -719,19 +719,39 @@
     html += '<div class="crumb"><a href="#/">总览</a> / <a href="#/ch/' + ch.n + '">Ch' + ch.n + ' ' + esc(ch.name) + '</a> / ' + p.id + '</div>';
     html += '</div>';
 
-    /* 本章考点切换条：吸顶，随时可跳到同章任意考点 */
+    /* 本章考点切换条：吸顶索引卡，随时跳到同章任意考点 */
     html += '<div class="pt-switch">';
-    html += '<a class="ps-ch" href="#/ch/' + ch.n + '" title="返回 Ch' + ch.n + ' 章节页"><b>Ch' + ch.n + '</b><span>' + esc(ch.name) + '</span></a>';
+    html += '<a class="ps-ch" href="#/ch/' + ch.n + '" title="返回 Ch' + ch.n + ' 章节页">' +
+      '<span class="ps-k">Ch' + ch.n + '</span><span class="ps-nm">' + esc(ch.name) + '</span></a>';
     html += '<div class="ps-ctl">';
-    html += '<select id="pt-switch-sel" aria-label="切换本章考点">' + psOpts + '</select>';
-    html += '<span class="ps-pos">' + (ci + 1) + ' / ' + ch.points.length + '</span>';
+    html += '<button type="button" class="ps-pick" data-ps-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="展开本章考点列表">' +
+      '<span class="ps-id">' + p.id + '</span><span class="ps-t">' + esc(p.t) + '</span>' +
+      '<svg class="ps-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</button>';
+    html += '<span class="ps-pos" aria-label="本章第 ' + (ci + 1) + ' 个，共 ' + ch.points.length + ' 个">' + (ci + 1) + ' / ' + ch.points.length + '</span>';
     html += cPrev
-      ? '<a class="ps-arrow" href="#/p/' + cPrev + '" aria-label="本章上一个考点" title="本章上一个：' + cPrev + '">←</a>'
-      : '<span class="ps-arrow off" aria-disabled="true">←</span>';
+      ? '<a class="ps-arrow" href="#/p/' + cPrev + '" aria-label="本章上一个考点" title="本章上一个：' + cPrev + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      : '<span class="ps-arrow off" aria-disabled="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="#B8B0A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     html += cNext
-      ? '<a class="ps-arrow" href="#/p/' + cNext + '" aria-label="本章下一个考点" title="本章下一个：' + cNext + '">→</a>'
-      : '<span class="ps-arrow off" aria-disabled="true">→</span>';
+      ? '<a class="ps-arrow" href="#/p/' + cNext + '" aria-label="本章下一个考点" title="本章下一个：' + cNext + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      : '<span class="ps-arrow off" aria-disabled="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="#B8B0A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    html += '</div>';
+    html += '<div class="ps-pop" role="listbox" aria-label="本章考点">';
+    html += '<div class="ps-pop-h"><span>Ch' + ch.n + ' · 本章考点</span><span class="ps-pop-c">' + ch.points.length + ' 个</span></div>';
+    html += '<div class="ps-pop-list">';
+    ch.points.forEach(function (x) {
+      var xe = errCount(x.id);
+      var cur = x.id === p.id;
+      html += '<a class="ps-item' + (cur ? ' on' : '') + '" role="option" aria-selected="' + (cur ? 'true' : 'false') + '" href="#/p/' + x.id + '">' +
+        '<span class="ps-dot"></span>' +
+        '<span class="ps-i-id">' + x.id + '</span>' +
+        '<span class="ps-i-t">' + esc(x.t) + '</span>' +
+        starHtml(x.id) +
+        (xe ? '<span class="pill err">错 ' + xe + '</span>' : '') +
+        '</a>';
+    });
     html += '</div></div>';
+    html += '</div>';
 
     html += '<div class="point-wrap"><div>';
     html += '<div class="tile card"><div class="id">' + p.id + ' · Ch' + ch.n + ' · 原书 p.' + ch.page + '</div>';
@@ -1234,6 +1254,29 @@
     else if (k === 'reset' && window.SIE_NEXUS) window.SIE_NEXUS.init();
   });
 
+  function closePS() {
+    var sw = document.querySelector('.pt-switch');
+    if (sw) sw.classList.remove('open');
+    var bt = document.querySelector('[data-ps-toggle]');
+    if (bt) bt.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var tg = e.target.closest('[data-ps-toggle]');
+    if (tg) {
+      e.preventDefault();
+      var sw = tg.closest('.pt-switch');
+      var open = sw.classList.toggle('open');
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (e.target.closest('.ps-item')) { closePS(); return; }
+    if (e.target.closest('.ps-pop')) return;
+    if (document.querySelector('.pt-switch.open')) closePS();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.querySelector('.pt-switch.open')) closePS();
+  });
+
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-dl]')) {
       e.preventDefault();
@@ -1244,10 +1287,6 @@
   document.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'imp-file' && e.target.files && e.target.files[0]) {
       importProgress(e.target.files[0]);
-    }
-    if (e.target && e.target.id === 'pt-switch-sel' && e.target.value) {
-      var pid = e.target.value;
-      if (location.hash !== '#/p/' + pid) location.hash = '#/p/' + pid;
     }
   });
 
